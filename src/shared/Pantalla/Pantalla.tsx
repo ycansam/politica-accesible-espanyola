@@ -12,12 +12,14 @@ interface Props {
   filtros?: ReactNode;
   /** Cuántos filtros están aplicados. */
   activos?: number;
+  /** Vuelve los filtros a como estaban; sin definir si no hay nada que quitar. */
+  onRestablecer?: () => void;
   /** Contenido de lectura: columna estrecha en el centro, con aire a los lados. */
   centrado?: boolean;
   children: ReactNode;
 }
 
-export function Pantalla({ titulo, subtitulo, nota, filtros, activos = 0, centrado = false, children }: Props) {
+export function Pantalla({ titulo, subtitulo, nota, filtros, activos = 0, onRestablecer, centrado = false, children }: Props) {
   const cabecera = (
     <header>
       <h1 className="pantalla__titulo">{titulo}</h1>
@@ -33,7 +35,7 @@ export function Pantalla({ titulo, subtitulo, nota, filtros, activos = 0, centra
   if (!filtros) return <section className="pantalla">{cabecera}{children}</section>;
   return (
     <section className="pantalla pantalla--lateral">
-      <PanelFiltros activos={activos}>{filtros}</PanelFiltros>
+      <PanelFiltros activos={activos} onRestablecer={onRestablecer}>{filtros}</PanelFiltros>
       <div className={`pantalla pantalla__principal${centrado ? " pantalla__principal--centrado" : ""}`}>{cabecera}{children}</div>
     </section>
   );

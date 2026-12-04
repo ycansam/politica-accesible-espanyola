@@ -8,7 +8,7 @@ const esPantalla = (nombre: string): nombre is ScreenName => Object.hasOwn(SCREE
 export function useScreen() {
   const ruta = useRuta();
   const ficha = fichaDeRuta(ruta);
-  const nombre = ficha ? estadoActual().desde ?? (ficha.tipo === "ley" ? "congreso" : "leyes") : ruta;
+  const nombre = ficha ? estadoActual().desde ?? ficha.pantalla : ruta;
   const screen: ScreenName = esPantalla(nombre) ? nombre : "inicio";
   return { screen, ficha };
 }

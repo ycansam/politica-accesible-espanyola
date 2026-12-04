@@ -13,3 +13,7 @@
 .dia-vista__semana button[aria-pressed="true"] .dia-vista__casilla { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
 .dia-vista__semana button[aria-pressed="true"] .dia-vista__letra { color: var(--ink); }
 .dia-vista__total { min-height: .9rem; font-size: .6875rem; font-weight: 700; }
+@media (max-width: 47.99rem) {
+  .dia-vista__semana { gap: 3px; margin-bottom: var(--s2); }
+  .dia-vista__casilla { width: 100%; aspect-ratio: auto; min-height: 2.75rem; border-radius: var(--r-md); }
+}

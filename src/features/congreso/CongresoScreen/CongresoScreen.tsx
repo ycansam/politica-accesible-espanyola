@@ -24,7 +24,7 @@ export function CongresoScreen() {
   return (
     <Pantalla titulo="¿Qué ha votado el Congreso?" subtitulo={subtitulo}
       nota={<><strong>Aquí están las votaciones, no solo las leyes.</strong> Verás lo que se aprobó, lo que se rechazó y lo que se quedó a medias, con lo que votó cada partido. Que algo se votara no significa que sea ley. Lo que ya está publicado oficialmente está en «Leyes aprobadas».</>}
-      activos={s.activos.length} filtros={
+      activos={s.activos.length} onRestablecer={s.activos.length ? s.quitarFiltros : undefined} filtros={
       <>
           <MarcaFiltro activo={s.estado !== "decididas"}>
             <Plegable titulo="Resultado" resumen={s.resumenEstado}>

@@ -9,6 +9,8 @@ export type Estado = "adelante" | "fracaso" | "debate" | "caducada";
 
 export interface Asunto {
   id: string;
+  /** Identificador para las direcciones; lo pone la web al cargar los datos. */
+  codigo?: string;
   /** Título redactado para el público; si no lo hay, el oficial recortado. */
   titulo: string;
   oficial: string;

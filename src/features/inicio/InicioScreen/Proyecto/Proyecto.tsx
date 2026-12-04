@@ -30,7 +30,7 @@ export function Proyecto() {
       </ul>
       <p className="proyecto__mas">
         <Enlace ruta="legal">Aviso legal y condiciones</Enlace>
-        <a href="https://github.com/ycansam/politica-accesible-espanyola">Código en GitHub</a>
+        <a className="proyecto__codigo" href="https://github.com/ycansam/politica-accesible-espanyola">Código en GitHub</a>
       </p>
     </section>
   );

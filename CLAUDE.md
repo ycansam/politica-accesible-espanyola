@@ -8,3 +8,4 @@
 |---|---|
 | Ver estado y pendientes | `docs/estado.md` |
 | Tocar fuentes de datos o el importador | `docs/datos.md` |
+| Publicar la web o subir el repo | `docs/publicar.md` (este repo es el código; la build va a la organización `politicaaae`) |

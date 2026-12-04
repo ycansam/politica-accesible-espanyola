@@ -1,2 +1,5 @@
 .aprobadas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-width: 0; }
 .aprobadas > h2 { margin: 0; font-size: 1.375rem; }
+/* Aquí no hay línea de tiempo: la lista ocupa solo lo que enseña, sin reservar una pantalla. */
+.aprobadas .lista-agrupada { min-height: 0; }
+.aprobadas .lista-agrupada > p { margin: 0; }

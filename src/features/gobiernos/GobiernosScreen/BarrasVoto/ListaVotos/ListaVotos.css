@@ -1,0 +1,6 @@
+.lista-votos { margin: var(--s3) 0 0; padding: 0; list-style: none; }
+.lista-votos li + li { border-top: 1px solid var(--line); }
+.lista-votos button { display: grid; gap: 2px; width: 100%; padding: var(--s3) var(--s1); border: 0; border-radius: 0; background: none; text-align: left; }
+.lista-votos button:hover { background: var(--tag-ley-bg); }
+.lista-votos strong { font-weight: 600; }
+.lista-votos span { font-size: .8125rem; }

@@ -1,0 +1,16 @@
+.hueco { border-radius: var(--r-md); background: var(--line); }
+.hueco--titulo { width: min(100%, 22rem); height: 2.5rem; }
+.hueco--linea { width: min(100%, 34rem); height: 1rem; margin-top: var(--s3); }
+.hueco--campo { height: 2.75rem; }
+.hueco--banda { height: 5rem; }
+.hueco--tarjeta { height: 5rem; }
+.hueco--bloque { height: 9rem; }
+.hueco--portada { height: 22rem; border-radius: var(--r-lg); }
+.hueco-columna { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); max-width: 60rem; margin-inline: auto; }
+.hueco-columna--ancha { max-width: 70rem; }
+.hueco-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--s4); }
+@media (prefers-reduced-motion: no-preference) {
+  .hueco { animation: hueco-brillo 1.2s ease-in-out infinite alternate; }
+}
+@keyframes hueco-brillo { to { opacity: .5; } }
+.panel-filtros .hueco--campo + .hueco--campo { margin-top: var(--s3); }

@@ -9,5 +9,13 @@ export function useDialogo() {
     // Sin esto el navegador enfoca el primer botón y aparece rodeado nada más abrir.
     caja.current?.focus();
   }, []);
-  return { ref, caja, tituloId, cerrar: () => ref.current?.close() };
+  // La ficha se despide antes de cerrarse; si se cerrase ya, desaparecería de golpe.
+  const cerrar = () => {
+    const dialogo = ref.current;
+    if (!dialogo) return;
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return dialogo.close();
+    dialogo.classList.add("dialogo--saliendo");
+    window.setTimeout(() => dialogo.close(), 300);
+  };
+  return { ref, caja, tituloId, cerrar };
 }

@@ -1,3 +1,4 @@
+import { codigoDe } from "../services/codigos.ts";
 import { AYUDAS, SIN_PLENO } from "../Etiqueta/estados.ts";
 import { EnlaceBoe } from "../EnlaceBoe/EnlaceBoe.tsx";
 import { avisoSinPleno } from "../services/avisoSinPleno.ts";
@@ -20,7 +21,7 @@ export function AsuntoCard({ asunto }: { asunto: Asunto }) {
   return (
     <>
       <div className="asunto-tarjeta">
-      <button className="asunto-card" aria-haspopup="dialog" onClick={() => abrirFicha("ley", asunto.id)}>
+      <button className="asunto-card" aria-haspopup="dialog" onClick={() => abrirFicha("ley", codigoDe(asunto))}>
         <span className="asunto-card__arriba">
           <Etiqueta tono={estado.tono} icono={estado.icono} ayuda={avisoSinPleno(asunto) ? SIN_PLENO : AYUDAS[asunto.estado]?.texto}>{estado.texto}</Etiqueta>
           <span className="muted">{fechaCorta(asunto.fecha)}</span>

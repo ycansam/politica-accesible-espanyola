@@ -1,7 +1,12 @@
-.app { --margen: clamp(1rem, 3vw, 3rem); max-width: 120rem; margin: 0 auto; padding: 0 var(--margen) 5.5rem; }
+.app { --margen: clamp(1rem, 3vw, 3rem); max-width: 120rem; margin: 0 auto; padding: 0 var(--margen) var(--s6); }
 /* Con panel de filtros la página usa todo el ancho, para que el panel llegue al borde. */
 .app:has(.panel-filtros) { max-width: none; }
-.app__pie { margin-top: var(--s7); text-align: center; font-size: .875rem; }
-@media (min-width: 48rem) {
-  .app { padding-bottom: var(--s6); }
+/* Solo aparece al llegar con el teclado. */
+.app__saltar { position: fixed; z-index: 10; top: var(--s2); left: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--r-md); background: var(--brand); color: var(--surface); font-weight: 600; transform: translateY(-200%); }
+.app__saltar:focus { transform: none; }
+#contenido { outline: none; scroll-margin-top: var(--alto-cabecera); }
+/* El contenido de una sección nueva aparece con un fundido corto, sin saltar de golpe. */
+@media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  #contenido > section { animation: seccion-entra .2s ease backwards; }
 }
+@keyframes seccion-entra { from { opacity: 0; } }

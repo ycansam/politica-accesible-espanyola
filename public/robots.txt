@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://politicaaae.github.io/sitemap.xml

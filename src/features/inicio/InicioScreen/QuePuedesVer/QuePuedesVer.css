@@ -1,0 +1,12 @@
+.que-ver { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.que-ver h2 { margin: 0; text-align: center; font-size: 1.75rem; }
+.que-ver ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--s4); margin: 0; padding: 0; list-style: none; }
+.que-ver li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: var(--s2) var(--s3); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.que-ver__icono { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--tag-ley-bg); color: var(--brand); }
+.que-ver h3 { margin: 0; font-size: 1.0625rem; }
+.que-ver p { grid-column: 1 / -1; margin: 0; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 47.99rem) {
+  .que-ver { gap: var(--s3); }
+  .que-ver h2 { font-size: 1.375rem; }
+  .que-ver ul { gap: var(--s2); }
+}

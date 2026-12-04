@@ -10,10 +10,44 @@
 .inicio__titulo { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
 .inicio__texto { margin: 0; font-size: 1.25rem; }
 .inicio__accion { margin-top: var(--s3); padding: var(--s3) var(--s6); border-radius: 999px; background: var(--brand); color: #fff; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
-.inicio__caminos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--s4); list-style: none; margin: 0; padding: 0; }
+/* Cinco caminos: las filas incompletas se reparten el ancho, sin dejar huecos. */
+.inicio__caminos { display: flex; flex-wrap: wrap; gap: var(--s4); list-style: none; margin: 0; padding: 0; }
+.inicio__caminos > li { flex: 1 1 15rem; }
 .inicio__camino { display: grid; justify-items: center; gap: var(--s1); height: 100%; padding: var(--s5) var(--s4); text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); color: var(--ink-2); text-decoration: none; }
 .inicio__camino strong { font-size: 1.25rem; color: var(--ink); }
 .inicio__camino:hover { border-color: var(--brand); }
 .inicio__icono { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #e8eefc; color: var(--brand); }
 .inicio__novedades { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--s4); align-items: start; }
 .inicio__aviso { margin: 0; font-size: .875rem; }
+@media (max-width: 47.99rem) {
+  .inicio { gap: var(--s5); }
+  .inicio__portada { padding: var(--s5) var(--s4) 9rem; }
+  .inicio__portada::before { height: 9rem; }
+}
+.inicio__explorar { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); text-align: center; }
+.inicio__explorar h2 { margin: 0; font-size: 1.75rem; }
+.inicio__explorar > p { margin: 0 0 var(--s3); color: var(--ink-2); }
+.inicio__ir { margin-top: var(--s2); font-weight: 700; color: var(--brand); }
+/* Móvil: cada camino es una fila con su flecha, que se ve claramente pulsable. */
+@media (max-width: 47.99rem) {
+  .inicio__explorar h2 { font-size: 1.375rem; }
+  .inicio__caminos { flex-direction: column; gap: var(--s2); }
+  .inicio__caminos > li { flex: none; }
+  .inicio__camino { grid-template-columns: auto minmax(0, 1fr) auto; justify-items: start; align-content: center; column-gap: var(--s3); row-gap: 0; padding: var(--s3); text-align: left; }
+  .inicio__icono { grid-row: span 2; align-self: center; width: 3rem; height: 3rem; }
+  .inicio__camino strong { grid-column: 2; align-self: end; font-size: 1.0625rem; }
+  .inicio__camino > span:not(.inicio__icono, .inicio__ir) { grid-column: 2; align-self: start; font-size: .9375rem; }
+  .inicio__ir { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin: 0; font-size: 0; }
+  .inicio__ir::after { content: "›"; font-size: 1.75rem; }
+}
+/* Cinco caminos iguales: en una fila si caben; si no, tres arriba y dos abajo. */
+@media (min-width: 48rem) {
+  .inicio__caminos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .inicio__caminos > li { grid-column: span 2; }
+  .inicio__caminos > li:nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 64rem) {
+  .inicio__caminos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); }
+  .inicio__caminos > li, .inicio__caminos > li:nth-child(n + 4) { grid-column: auto; }
+  .inicio__camino { grid-template-rows: auto auto 1fr auto; padding-inline: var(--s3); }
+}

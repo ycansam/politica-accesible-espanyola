@@ -1,4 +1,4 @@
-# Leyes de España, día a día
+# PoliticAAAE
 
 Web no oficial: normas estatales del BOE por gobierno y por día, y votaciones del Congreso.
 
@@ -15,3 +15,6 @@ Web no oficial: normas estatales del BOE por gobierno y por día, y votaciones d
 | `src/features/` | `congreso`, `leyes`, `calendario`, `gobiernos`, `glosario` |
 | `src/shared/` | Tipos, gobiernos, carga de datos, tarjetas, diálogos, scroll infinito |
 | `docs/` | Índice en `docs/README.md` |
+
+## Publicación
+Dos repositorios: **este guarda el código fuente**; la **build** se publica en la organización de GitHub `politicaaae` (repositorio `politicaaae.github.io`), que sirve https://politicaaae.github.io/. Pasos y reglas en [docs/publicar.md](docs/publicar.md).

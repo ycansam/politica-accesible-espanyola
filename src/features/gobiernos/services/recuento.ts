@@ -10,19 +10,19 @@ export interface Fila {
   contra: Asunto[];
 }
 
-const DEL_GOBIERNO = "La presentó el Gobierno";
-const SIN_AUTOR = "No consta quién la presentó";
+export const DEL_GOBIERNO = "La presentó el Gobierno";
+export const SIN_AUTOR = "No consta quién la presentó";
 /** Quien presenta se escribe de varias formas; se iguala al nombre con el que ese partido vota. */
 const ALIAS: Record<string, string> = { PP: "Partido Popular", ERC: "Esquerra Republicana", "Grupo Mixto (partidos pequeños)": "Grupo Mixto", Plural: "Grupo Plural" };
 
-function proponente(autor: string): string {
+export function proponente(autor: string): string {
   const quien = autor.replace(/^La presentó (el grupo de |el grupo |el )?/, "");
   return quien.startsWith("Parlamento") ? `el ${quien}` : ALIAS[quien] ?? quien;
 }
 
 export const nombreDePartido = (siglas: string): string => (siglas === "PP" ? "Partido Popular" : siglas);
 
-const presentes = (a: Asunto): string[] => [...new Set(a.reparto?.grupos.map((g) => grupoDe(g.grupo).nombre) ?? [])];
+export const presentes = (a: Asunto): string[] => [...new Set(a.reparto?.grupos.map((g) => grupoDe(g.grupo).nombre) ?? [])];
 
 function sumar(filas: Map<string, Fila>, nombre: string, a: Asunto, partido: string): void {
   const fila = filas.get(nombre) ?? { nombre, total: 0, favor: [], contra: [] };

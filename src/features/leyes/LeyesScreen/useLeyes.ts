@@ -52,6 +52,7 @@ export function useLeyes() {
     tipos: Object.entries(FILTROS).map(([id, f]) => ({ id, texto: f.texto, cuenta: base.filter((n) => incluye(id, n)).length })),
     frase: FILTROS[filtro]?.frase,
     grupos: agrupar(pager.visible, clave).map((g) => ({ ...g, titulo: mesTitulo(g.clave.split("|")[1]!), total: totales.get(g.clave) ?? 0 })),
+    restablecer: () => { setFiltro("leyes"); setTema(""); setTexto(""); },
     quitarFiltros: () => { setFiltro("todo"); setTema(""); setTexto(""); },
   };
 }

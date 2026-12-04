@@ -10,7 +10,10 @@ export const APARTADOS: Apartado[] = [
   { id: "paginas", titulo: "Las páginas de esta web", terminos: [
     { palabra: "Votaciones", significado: "Lo que el Congreso ha votado, haya salido adelante o no, y qué votó cada partido. Que algo aparezca aquí no significa que sea ley." },
     { palabra: "Leyes aprobadas", significado: "Lo que ya se publicó en el BOE. Incluye normas que el Gobierno aprueba sin que las vote el Congreso." },
-    { palabra: "Calendario", significado: "Qué se votó, se publicó o empezó a aplicarse cada día." },
+    { palabra: "Calendario", significado: "Lo aprobado en un día, un mes o un año, y lo que aún espera decisión en esas fechas. Al abrir un día verás también las normas que empezaron a aplicarse." },
+    { palabra: "Gobiernos", significado: "Un resumen de cada Gobierno desde 2012: cuánto de lo votado salió adelante y qué partidos apoyaron o rechazaron lo presentado." },
+    { palabra: "Glosario", significado: "Esta página: las dudas más comunes y las palabras que verás, en sencillo." },
+    { palabra: "Aviso legal y privacidad", significado: "Quién responde de la web, de dónde salen los datos, qué límites tienen y cómo se trata tu información." },
   ] },
   { id: "normas", titulo: "Tipos de normas", terminos: [
     { palabra: "Constitución", significado: "La norma más importante. Ninguna otra puede contradecirla." },

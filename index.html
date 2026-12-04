@@ -1,15 +1,43 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>PoliticAAAE · Leyes y votaciones de España, en claro</title>
+    <meta name="description" content="Qué leyes se aprueban en España, qué votó cada partido y cómo te afecta, explicado en lenguaje sencillo. Web gratuita, independiente y no oficial." />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#1d3f8f" />
-    <title>Política Accesible Española</title>
-    <meta name="description" content="Leyes y decretos publicados en el BOE por gobierno y por día, y cómo se votaron en el Congreso." />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="PoliticAAAE" />
+    <meta property="og:title" content="PoliticAAAE · Leyes y votaciones de España, en claro" />
+    <meta property="og:description" content="Qué leyes se aprueban, qué votó cada partido y cómo te afecta, en lenguaje sencillo." />
+    <meta property="og:url" content="https://politicaaae.github.io/" />
+    <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "PoliticAAAE",
+        "url": "https://politicaaae.github.io/",
+        "inLanguage": "es",
+        "description": "Leyes y votaciones de España explicadas en lenguaje sencillo. Web independiente y no oficial."
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>PoliticAAAE: leyes y votaciones de España, en claro</h1>
+        <p>Qué leyes se aprueban, qué votó cada partido y cómo te afecta. Web independiente y no oficial.</p>
+        <p>Para ver el contenido necesitas activar JavaScript en tu navegador. Los textos oficiales están en <a href="https://www.boe.es/">boe.es</a>.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

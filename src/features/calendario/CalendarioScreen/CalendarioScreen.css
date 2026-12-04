@@ -2,3 +2,7 @@
 @media (min-width: 48rem) {
   .calendario { grid-template-columns: minmax(20rem, 2fr) 3fr; }
 }
+@media (max-width: 47.99rem) {
+  .calendario { gap: var(--s4); }
+  .aprobadas > h2 { font-size: 1.125rem; }
+}

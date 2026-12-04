@@ -2,7 +2,9 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { mandatoDe, type Gobierno, type Mandato } from "../gobiernos.ts";
 import { agrupar } from "../services/agrupar.ts";
 import { avance } from "./avance.ts";
+import { useBarraAlDeslizar } from "./useBarraAlDeslizar.ts";
 import { Globo } from "./Globo/Globo.tsx";
+import { useHayMas } from "./useHayMas.ts";
 import { useGlobo } from "./Globo/useGlobo.ts";
 import { useSuave } from "./useSuave.ts";
 import { useFechaVisible } from "./useFechaVisible.ts";
@@ -31,11 +33,17 @@ export function LineaTiempo({ mandatos, onSaltar, onFecha }: Props) {
   const lleno = useSuave((fecha ? avance(fecha, mandatos, hoy) : 0) * mandatos.length);
   const actual = fecha ? mandatoDe(fecha).id : mandatos[0]?.id;
   useVerActual(linea, actual);
+  const lista = useRef<HTMLOListElement>(null);
+  useBarraAlDeslizar(lista, mandatos.length > 0);
+  const mas = useHayMas(lista, mandatos.length > 0);
   useEffect(() => { if (fecha) onFecha?.(fecha); }, [fecha, onFecha]);
   if (!mandatos.length) return null;
   return (
     <nav ref={linea} className="linea-tiempo" aria-label="Línea de tiempo por gobiernos">
-        <ol className="linea-tiempo__gobiernos">
+        <div className="linea-tiempo__carril">
+        {mas.antes && <button type="button" className="linea-tiempo__flecha linea-tiempo__flecha--antes" aria-label="Ver gobiernos más recientes" onClick={() => mas.mover(-1)}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 6-6 6 6 6" /></svg></button>}
+        {mas.despues && <button type="button" className="linea-tiempo__flecha linea-tiempo__flecha--despues" aria-label="Ver gobiernos anteriores" onClick={() => mas.mover(1)}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg></button>}
+        <ol ref={lista} className={`linea-tiempo__gobiernos${mas.antes ? " linea-tiempo__gobiernos--antes" : ""}${mas.despues ? " linea-tiempo__gobiernos--despues" : ""}`}>
           {agrupar(mandatos, (m) => m.gobierno.id).map(({ clave, items }) => {
             const g = items[0]!.gobierno;
             return (
@@ -63,6 +71,7 @@ export function LineaTiempo({ mandatos, onSaltar, onFecha }: Props) {
             );
           })}
         </ol>
+        </div>
         <Globo {...globo.estado} />
       </nav>
   );

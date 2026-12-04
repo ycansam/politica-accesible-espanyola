@@ -10,24 +10,23 @@ import { resumir, TODOS } from "../services/resumen.ts";
 export function useGobiernos() {
   const { asuntos } = useDataset();
   const conDatos = GOBIERNOS.filter((g) => asuntos.some((a) => gobiernoDe(a.fecha).id === g.id)).reverse();
-  // "etapa" vacía: todas las legislaturas del gobierno elegido.
-  const [{ id, etapa }, setPeriodo] = useState({ id: conDatos[0]!.id, etapa: "" });
+  // Sin "elegidas": todas las legislaturas del gobierno.
+  const [{ id, elegidas }, setPeriodo] = useState({ id: conDatos[0]!.id, elegidas: [] as string[] });
   const [perfiles, setPerfiles] = useState<string[]>([]);
   const [elegido, setRival] = useState("");
   const explicaciones = useExplicaciones();
   const gobierno = conDatos.find((g) => g.id === id)!;
   const partido = nombreDePartido(gobierno.partido);
-  const enPeriodo = (a: (typeof asuntos)[number]) => gobiernoDe(a.fecha).id === id && (!etapa || mandatoDe(a.fecha).id === etapa);
+  const enPeriodo = (a: (typeof asuntos)[number]) => gobiernoDe(a.fecha).id === id && (!elegidas.length || elegidas.includes(mandatoDe(a.fecha).id));
   const delPeriodo = asuntos.filter((a) => enPeriodo(a) && (!perfiles.length || afectaA(explicaciones?.[a.id], perfiles)));
 
   const resumen = resumir(delPeriodo, partido);
   // Los partidos salen de las legislaturas elegidas para que el selector no cambie al filtrar.
   const rivales = anteElGobierno(asuntos.filter(enPeriodo), partido).map((f) => f.nombre).sort((a, b) => a.localeCompare(b));
-  const principal = partido === "PSOE" ? "Partido Popular" : "PSOE";
-  const rival = elegido === TODOS || rivales.includes(elegido) ? elegido : principal;
+  const rival = rivales.includes(elegido) ? elegido : TODOS;
 
   // Al cambiar de gobierno o de legislatura, los filtros vuelven a como estaban al entrar.
-  const cambiarPeriodo = (periodo: { id: string; etapa: string }) => {
+  const cambiarPeriodo = (periodo: { id: string; elegidas: string[] }) => {
     setPeriodo(periodo);
     setRival("");
     setPerfiles([]);
@@ -35,15 +34,22 @@ export function useGobiernos() {
 
   return {
     rival, rivales: [TODOS, ...rivales], setRival,
-    gobierno, partido, id, etapa,
-    setId: (nuevo: string) => cambiarPeriodo({ id: nuevo, etapa: "" }),
-    elegirEtapa: (e: Etapa) => cambiarPeriodo({ id: e.mandato.gobierno.id, etapa: e.mandato.id }),
-    verTodas: () => cambiarPeriodo({ id, etapa: "" }),
+    gobierno, partido, id, elegidas,
+    setId: (nuevo: string) => cambiarPeriodo({ id: nuevo, elegidas: [] }),
+    // Cada legislatura se marca y desmarca; sin ninguna marcada se ven todas.
+    elegirEtapa: (e: Etapa) => {
+      const gobiernoNuevo = e.mandato.gobierno.id;
+      const antes = gobiernoNuevo === id ? elegidas : [];
+      const nuevas = antes.includes(e.mandato.id) ? antes.filter((x) => x !== e.mandato.id) : [...antes, e.mandato.id];
+      cambiarPeriodo({ id: gobiernoNuevo, elegidas: nuevas });
+    },
+    verTodas: () => cambiarPeriodo({ id, elegidas: [] }),
     etapas: etapas(asuntos),
-    periodo: `Gobierno de ${gobierno.presidente} (${gobierno.partido}) · ${etapa ? aniosDe(MANDATOS.find((m) => m.id === etapa)!) : "todas sus legislaturas"}`,
+    periodo: `Gobierno de ${gobierno.presidente} (${gobierno.partido}) · ${elegidas.length ? MANDATOS.filter((m) => elegidas.includes(m.id)).map(aniosDe).join(", ") : "todas sus legislaturas"}`,
     gobiernos: conDatos.map((g) => ({ id: g.id, texto: `${g.presidente.split(" ").at(-1)} (${g.partido})` })),
     perfiles, setPerfiles,
-    resumen,
+    restablecer: perfiles.length || rival !== TODOS ? () => { setPerfiles([]); setRival(""); } : undefined,
+    resumen, delPeriodo,
     deLosDemas: anteUnPartido(delPeriodo, rival),
     alosDemas: delGobernante(delPeriodo, rival),
   };

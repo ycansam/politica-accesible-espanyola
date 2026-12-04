@@ -1,5 +1,6 @@
 /* Trazados de Lucide (licencia ISC, https://lucide.dev). */
 const TRAZOS = {
+  mas: "M4 6h16M4 12h16M4 18h16",
   libro: "M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z",
   gobierno: "M3 3v18h18M8 17v-6M13 17V7M18 17v-9",
   info: "M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 16v-4M12 8h.01",

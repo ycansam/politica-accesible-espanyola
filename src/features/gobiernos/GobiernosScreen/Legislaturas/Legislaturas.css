@@ -9,3 +9,10 @@
 .legislaturas__no { background: var(--v-contra); }
 .legislaturas__resto { background: var(--v-ausente); }
 .legislaturas__cifras { font-size: .8125rem; color: var(--ink-2); }
+@media (max-width: 47.99rem) {
+  .legislaturas { grid-template-columns: minmax(0, 1fr); }
+  .legislaturas__fila { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--s3); }
+  .legislaturas__cifras { grid-column: 2; grid-row: 1; }
+  .legislaturas__fila > :not(.legislaturas__cifras, .legislaturas__barra) { grid-column: 1; }
+  .legislaturas__barra { grid-column: 1 / -1; }
+}

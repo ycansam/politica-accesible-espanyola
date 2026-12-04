@@ -16,7 +16,7 @@ export function LeyesScreen() {
   return (
     <Pantalla titulo="Leyes y decretos aprobados" subtitulo="Lo que ya se ha publicado en el BOE, el boletín oficial. De lo más nuevo a lo más antiguo."
       nota={<><strong>Aquí solo está lo que se publicó en el BOE.</strong> No aparece lo rechazado ni lo que se quedó a medias, y no todo lo votó el Congreso: algunos decretos los aprueba solo el Gobierno. Para ver qué se votó y quién lo apoyó, entra en «Votaciones».</>}
-      activos={s.activos.length} filtros={
+      activos={s.activos.length} onRestablecer={s.activos.length ? s.restablecer : undefined} filtros={
       <>
           <BarraFiltros>
             <MarcaFiltro activo={!!s.texto}>

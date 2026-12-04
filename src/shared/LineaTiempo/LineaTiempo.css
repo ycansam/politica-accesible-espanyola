@@ -19,3 +19,33 @@
   .linea-tiempo__mandatos button:hover::before { transform: scaleY(1.5); }
   .linea-tiempo__mandatos button span { transition: background-color .25s ease, color .25s ease; }
 }
+/* Móvil: más aire, y la barra de deslizar separada de las fechas y visible solo al moverla.
+   La sombra de arriba es corta para no tapar la barra de filtros. */
+@media (max-width: 47.99rem) {
+  .linea-tiempo { margin-top: 0; padding: var(--s3) var(--s3) var(--s1); box-shadow: 0 calc(-1 * var(--s2)) 0 var(--bg), 0 1px 3px rgb(22 24 29 / 10%); }
+  .linea-tiempo__gobiernos { gap: var(--s4); padding-bottom: var(--s2); scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .linea-tiempo__gobiernos[data-moviendo] { scrollbar-color: var(--line-strong) transparent; }
+  .linea-tiempo__nombre { margin-bottom: var(--s1); }
+  .linea-tiempo__mandatos button { gap: var(--s3); }
+}
+
+/* Señal de que hay más: el borde se difumina y lleva una flecha pulsable. */
+.linea-tiempo__carril { position: relative; min-width: 0; }
+.linea-tiempo__gobiernos--antes { --velo-antes: transparent; }
+.linea-tiempo__gobiernos--despues { --velo-despues: transparent; }
+.linea-tiempo__gobiernos { mask-image: linear-gradient(to right, var(--velo-antes, #000), #000 3rem, #000 calc(100% - 3rem), var(--velo-despues, #000)); }
+/* El botón es amplio para el dedo; lo que se ve es un círculo pequeño y suave. */
+.linea-tiempo__flecha { position: absolute; top: 50%; translate: 0 -50%; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--surface); }
+.linea-tiempo__flecha::before { content: ""; position: absolute; inset: .4rem; border-radius: 50%; background: var(--brand); box-shadow: 0 4px 12px rgb(29 63 143 / 35%); }
+.linea-tiempo__flecha svg { position: relative; }
+.linea-tiempo__flecha--antes { left: calc(-1 * var(--s3)); }
+.linea-tiempo__flecha--despues { right: calc(-1 * var(--s3)); }
+@media (prefers-reduced-motion: no-preference) {
+  .linea-tiempo__flecha { animation: seccion-entra .2s ease; transition: scale .12s ease; }
+  .linea-tiempo__flecha:active { scale: .9; }
+}
+/* En escritorio no hacen falta flechas ni difuminado. */
+@media (min-width: 48rem) {
+  .linea-tiempo__flecha { display: none; }
+  .linea-tiempo__gobiernos { mask-image: none; }
+}

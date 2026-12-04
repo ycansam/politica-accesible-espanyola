@@ -1,3 +1,4 @@
+import { codigoDe } from "../../../../shared/services/codigos.ts";
 import { Etiqueta } from "../../../../shared/Etiqueta/Etiqueta.tsx";
 import { etiquetaDe } from "../../../../shared/Etiqueta/etiquetaDe.ts";
 import type { Asunto } from "../../../../shared/services/asuntos.ts";
@@ -18,7 +19,7 @@ export function Resumen({ titulo, asuntos }: { titulo: string; asuntos: Asunto[]
           const estado = etiquetaDe(a);
           return (
             <li key={a.id}>
-              <Enlace className="resumen__fila" ruta={rutaDeFicha("ley", a.id)} alPulsar={() => abrirFicha("ley", a.id)}>
+              <Enlace className="resumen__fila" ruta={rutaDeFicha("ley", codigoDe(a))} alPulsar={() => abrirFicha("ley", codigoDe(a))}>
                 <strong>{a.titulo}</strong>
                 <Etiqueta tono={estado.tono} icono={estado.icono}>{estado.texto}</Etiqueta>
                 <span className="muted">{fechaCorta(a.fecha)}</span>

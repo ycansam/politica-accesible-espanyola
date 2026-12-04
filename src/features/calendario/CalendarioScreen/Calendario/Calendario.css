@@ -16,3 +16,8 @@
 @media (min-width: 48rem) {
   .marco { position: sticky; top: calc(var(--alto-cabecera) + var(--s3)); max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--s3)); overflow-y: auto; }
 }
+/* Móvil: marco compacto, con el mes y el año en una sola línea. */
+@media (max-width: 47.99rem) {
+  .calendario .marco, .marco { gap: var(--s3); padding: var(--s3); border-radius: var(--r-lg); }
+  .marco__titulo { font-size: 1.375rem; white-space: nowrap; }
+}

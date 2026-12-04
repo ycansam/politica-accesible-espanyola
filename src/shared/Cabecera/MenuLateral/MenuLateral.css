@@ -1,0 +1,23 @@
+.menu-lateral__abrir { display: grid; place-items: center; width: 2.75rem; min-height: 2.75rem; margin-right: calc(-1 * var(--s2)); padding: 0; border: 0; background: none; color: var(--ink); }
+.menu-lateral { width: min(20rem, 85vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--surface); color: var(--ink); white-space: normal; }
+.menu-lateral::backdrop { background: rgb(22 24 29 / 55%); }
+.menu-lateral__panel { display: flex; flex-direction: column; min-height: 100%; padding: var(--s2) var(--s3) calc(var(--s4) + env(safe-area-inset-bottom)); }
+.menu-lateral__arriba { display: flex; justify-content: space-between; align-items: center; padding-left: var(--s2); }
+.menu-lateral__arriba h2 { margin: 0; font-size: 1.25rem; }
+.menu-lateral__cerrar { display: grid; place-items: center; width: 2.75rem; padding: 0; }
+.menu-lateral__lista { margin: var(--s3) 0 0; padding: 0; list-style: none; }
+.menu-lateral__lista a { display: flex; align-items: center; gap: var(--s3); min-height: 3.25rem; padding-inline: var(--s3); border-radius: var(--r-md); font-size: 1.0625rem; font-weight: 600; text-decoration: none; color: var(--ink); }
+.menu-lateral__lista a[aria-current="page"] { background: var(--tag-ley-bg); color: var(--brand); }
+.menu-lateral__fecha { margin: auto 0 0; padding-top: var(--s4); text-align: center; }
+html:has(.menu-lateral[open]) { overflow: hidden; }
+@media (min-width: 48rem) {
+  .menu-lateral__abrir { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-lateral { translate: 100% 0; transition: translate .3s cubic-bezier(.32, .72, 0, 1), overlay .3s allow-discrete, display .3s allow-discrete; }
+  .menu-lateral[open] { translate: 0 0; }
+  @starting-style { .menu-lateral[open] { translate: 100% 0; } }
+  .menu-lateral::backdrop { opacity: 0; transition: opacity .3s ease, overlay .3s allow-discrete, display .3s allow-discrete; }
+  .menu-lateral[open]::backdrop { opacity: 1; }
+  @starting-style { .menu-lateral[open]::backdrop { opacity: 0; } }
+}

@@ -26,3 +26,41 @@
 html { scrollbar-gutter: stable; }
 html:has(dialog.dialogo[open]) { overflow: hidden; }
 .dialogo, .dialogo * { overscroll-behavior: contain; }
+/* En móvil las acciones se reparten el ancho, en una fila si caben. */
+@media (max-width: 47.99rem) {
+  .dialogo__cabecera { gap: var(--s2); }
+  .dialogo__acciones > * { flex: 1 1 8.5rem; }
+  .dialogo__acciones > * > button { width: 100%; justify-content: center; padding-inline: var(--s1); font-size: .8125rem; white-space: nowrap; }
+}
+@media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  .dialogo { translate: 0 100%; transition: translate .32s cubic-bezier(.32, .72, 0, 1), overlay .32s allow-discrete, display .32s allow-discrete; }
+  .dialogo[open] { translate: 0 0; }
+  @starting-style { .dialogo[open] { translate: 0 100%; } }
+  .dialogo::backdrop { opacity: 0; transition: opacity .32s ease, overlay .32s allow-discrete, display .32s allow-discrete; }
+  .dialogo[open]::backdrop { opacity: 1; }
+  @starting-style { .dialogo[open]::backdrop { opacity: 0; } }
+}
+@media (max-width: 47.99rem) {
+  .dialogo.dialogo--saliendo[open] { translate: 0 100%; }
+  .dialogo.dialogo--saliendo[open]::backdrop { opacity: 0; }
+}
+
+/* Escritorio: la ficha crece y se desvanece; al cerrar hace el camino inverso. */
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .dialogo { opacity: 0; scale: .96; translate: 0 1rem; transition: opacity .25s ease, scale .3s cubic-bezier(.32, .72, 0, 1), translate .3s cubic-bezier(.32, .72, 0, 1), overlay .3s allow-discrete, display .3s allow-discrete; }
+  .dialogo[open] { opacity: 1; scale: none; translate: none; }
+  @starting-style { .dialogo[open] { opacity: 0; scale: .96; translate: 0 1rem; } }
+  .dialogo::backdrop { opacity: 0; transition: opacity .3s ease, overlay .3s allow-discrete, display .3s allow-discrete; }
+  .dialogo[open]::backdrop { opacity: 1; }
+  @starting-style { .dialogo[open]::backdrop { opacity: 0; } }
+  .dialogo.dialogo--saliendo[open] { opacity: 0; scale: .96; translate: 0 1rem; }
+  .dialogo.dialogo--saliendo[open]::backdrop { opacity: 0; }
+}
+/* El contenido entra por partes, también lo que tarda en cargar, en vez de aparecer de golpe. */
+@media (prefers-reduced-motion: no-preference) {
+  .dialogo__cuerpo > * { animation: ficha-entra .35s ease backwards; }
+  .dialogo__cuerpo > :nth-child(2) { animation-delay: .06s; }
+  .dialogo__cuerpo > :nth-child(3) { animation-delay: .1s; }
+  .dialogo__cuerpo > :nth-child(n + 4) { animation-delay: .14s; }
+}
+@keyframes ficha-entra { from { opacity: 0; translate: 0 .5rem; } }

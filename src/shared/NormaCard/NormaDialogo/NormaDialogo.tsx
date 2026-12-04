@@ -1,3 +1,4 @@
+import { estadoActual, rutaActual } from "../../navegacion/navegacion.ts";
 import { Dialogo } from "../../Dialogo/Dialogo.tsx";
 import { etiquetaDe } from "../../Etiqueta/etiquetaDe.ts";
 import { Etiqueta } from "../../Etiqueta/Etiqueta.tsx";
@@ -29,7 +30,7 @@ export function NormaDialogo({ norma, onClose }: { norma: Norma; onClose: () => 
   return (
     <Dialogo etiquetas={etiquetas} titulo={tituloSencillo(norma.titulo)} onClose={onClose}
       acciones={<>
-        <Compartir ruta={rutaDeFicha("norma", norma.id)} />
+        <Compartir ruta={rutaDeFicha("norma", norma.id, estadoActual().desde ?? rutaActual().split("/")[0])} />
         <PreguntarIA pregunta={`¿Qué cambia con esto? «${norma.titulo}» (España). Texto oficial: ${norma.url}`} />
       </>}>
       <p>{tipo.nombre}: {tipo.explicacion}</p>

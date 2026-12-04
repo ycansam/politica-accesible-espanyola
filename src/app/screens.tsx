@@ -11,7 +11,7 @@ import type { NombreIcono } from "../shared/Icono/Icono.tsx";
 export type ScreenName = "inicio" | "congreso" | "leyes" | "calendario" | "gobiernos" | "glosario" | "legal";
 
 export const SCREENS: Record<ScreenName, { label: string; icon: NombreIcono; render: () => ReactNode; fueraDelMenu?: boolean }> = {
-  inicio: { label: "Inicio", icon: "inicio", render: () => <InicioScreen /> },
+  inicio: { label: "Inicio", icon: "inicio", fueraDelMenu: true, render: () => <InicioScreen /> },
   congreso: { label: "Votaciones", icon: "votos", render: () => <CongresoScreen /> },
   leyes: { label: "Leyes aprobadas", icon: "documento", render: () => <LeyesScreen /> },
   calendario: { label: "Calendario", icon: "calendario", render: () => <CalendarioScreen /> },

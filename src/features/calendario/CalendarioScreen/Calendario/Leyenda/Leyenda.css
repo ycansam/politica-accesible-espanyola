@@ -2,3 +2,7 @@
 .leyenda li { display: flex; align-items: center; gap: var(--s2); }
 .leyenda__marca { width: 1.125rem; height: 1.125rem; border-radius: .3rem; }
 .leyenda__marca--hoy { box-shadow: inset 0 0 0 2px var(--ink); }
+@media (max-width: 47.99rem) {
+  .leyenda { gap: var(--s1) var(--s3); padding-top: var(--s2); font-size: .8125rem; }
+  .leyenda__marca { width: .875rem; height: .875rem; }
+}

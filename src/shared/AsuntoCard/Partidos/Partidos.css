@@ -1,6 +1,6 @@
 .tags-partido { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
 .tags-partido--favor { color: var(--ok-ink); }
 .tags-partido--contra { color: var(--ko-ink); }
-.tags-partido__tag { padding: .1rem .4rem; border-radius: var(--r-sm); font-size: .75rem; font-weight: 700; line-height: 1.4; }
+.tags-partido__tag { padding: .1rem .4rem; border-radius: var(--r-sm); font-size: .8125rem; font-weight: 700; line-height: 1.4; }
 .tags-partido--favor .tags-partido__tag { background: var(--ok-bg); }
 .tags-partido--contra .tags-partido__tag { background: var(--ko-bg); }

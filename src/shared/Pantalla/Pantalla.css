@@ -11,3 +11,9 @@
   .pantalla__principal { grid-column: 1; grid-row: 1; }
 }
 .pantalla__principal--centrado { width: 100%; max-width: 60rem; justify-self: center; }
+@media (max-width: 47.99rem) {
+  .pantalla { gap: var(--s3); }
+  .pantalla__titulo { font-size: 1.625rem; }
+  .pantalla__subtitulo { margin-top: var(--s1); font-size: .9375rem; }
+  .pantalla__nota { margin-top: 0; }
+}

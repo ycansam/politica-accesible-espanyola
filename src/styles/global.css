@@ -22,3 +22,16 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+@media (max-width: 47.99rem) {
+  :root { --alto-cabecera: 3.5rem; }
+  /* Con menos de 16px, el iPhone amplía la página al tocar el campo. */
+  input:is([type="search"], [type="text"], [type="date"], :not([type])), select { font-size: 1rem !important; }
+}
+summary { min-height: 2.75rem; cursor: pointer; }
+
+/* Los desplegables se abren y cierran creciendo, sin saltos (donde el navegador lo permite). */
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size .3s cubic-bezier(.32, .72, 0, 1), content-visibility .3s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}

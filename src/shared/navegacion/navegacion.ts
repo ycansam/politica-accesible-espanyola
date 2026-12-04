@@ -19,7 +19,8 @@ export function navegar(ruta: string, estado: Estado = {}, sustituir = false): v
 }
 
 export function abrirFicha(tipo: TipoFicha, id: string): void {
-  navegar(rutaDeFicha(tipo, id), { desde: estadoActual().desde ?? rutaActual() });
+  const desde = estadoActual().desde ?? rutaActual();
+  navegar(rutaDeFicha(tipo, id, desde), { desde });
 }
 
 /** Si se abrió desde la web se vuelve atrás; si se llegó por un enlace, queda la lista. */

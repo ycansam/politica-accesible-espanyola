@@ -94,3 +94,79 @@
 .panel-filtros .panel-filtros__contenido .segmentado__opcion[aria-pressed="true"] { background: var(--tag-ley-bg); color: var(--brand); }
 .panel-filtros .marca-filtro--activo { border-width: 2px; border-color: var(--line-strong); background: none; }
 .panel-filtros .marca-filtro__rotulo { background: var(--tag-ley-bg); color: var(--brand); font-weight: 600; }
+.panel-filtros .panel-filtros__contenido .panel-filtros__ver { margin-top: var(--s3); border-color: var(--brand); background: var(--brand); color: var(--surface); font-size: 1rem; font-weight: 600; }
+@media (min-width: 64rem) {
+  .panel-filtros .panel-filtros__contenido .panel-filtros__ver { display: none; }
+}
+/* Móvil: «Filtros» es un botón y su contenido, una hoja que sube desde abajo. Solo se mueve con
+   `translate`, que no recoloca la página. */
+.panel-filtros__fondo { display: none; }
+@media (max-width: 63.99rem) {
+  .panel-filtros { border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+  .panel-filtros .panel-filtros__boton { border-radius: var(--r-md); color: var(--brand); }
+  .panel-filtros__fondo { display: block; position: fixed; inset: 0; z-index: 6; background: rgb(22 24 29 / .55); opacity: 0; visibility: hidden; }
+  .panel-filtros--abierto .panel-filtros__fondo { opacity: 1; visibility: visible; }
+  .panel-filtros .panel-filtros__plegable { display: block; position: fixed; inset: auto 0 0; z-index: 7; max-height: 82dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-radius: var(--r-lg) var(--r-lg) 0 0; opacity: 1; translate: 0 100%; }
+  .panel-filtros.panel-filtros--abierto .panel-filtros__plegable { translate: 0 0; }
+  .panel-filtros__plegable::before { content: ""; display: block; width: 2.5rem; height: .25rem; margin: var(--s3) auto 0; border-radius: 99px; background: var(--line-strong); }
+  .panel-filtros .panel-filtros__recorte { overflow: visible; }
+  .panel-filtros .panel-filtros__contenido { padding: var(--s3) var(--s4) 0; }
+  html:has(.panel-filtros--abierto) { overflow: hidden; }
+}
+@media (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
+  .panel-filtros .panel-filtros__plegable { transition: translate .32s cubic-bezier(.32, .72, 0, 1), visibility .32s; }
+  .panel-filtros__fondo { transition: opacity .32s ease, visibility .32s; }
+}
+@media (max-width: 63.99rem) {
+  .panel-filtros .panel-filtros__plegable { background: var(--bg); }
+  .panel-filtros .panel-filtros__contenido { gap: var(--s3); }
+}
+
+/* Móvil: barra «Filtros» pegada bajo la cabecera; al bajar se esconde y al subir vuelve.
+   Su hoja ocupa tres cuartos de la pantalla. */
+@media (max-width: 63.99rem) {
+  :root { --alto-filtros: 3.25rem; }
+  /* En rejilla, una caja pegajosa no pasa de su fila: aquí la pantalla es una columna. */
+  .pantalla.pantalla--lateral { display: flex; flex-direction: column; align-items: stretch; }
+  .panel-filtros { position: sticky; top: var(--alto-cabecera); z-index: 4; margin: calc(-1 * var(--s4)) calc(-1 * var(--margen)) 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: var(--surface); }
+  /* Abierta pasa por delante de la cabecera y del menú, que si no taparían la hoja. */
+  .panel-filtros.panel-filtros--abierto { z-index: 8; }
+  .panel-filtros .panel-filtros__boton { min-height: var(--alto-filtros); padding-inline: var(--margen); border-radius: 0; color: var(--ink); }
+  .panel-filtros .panel-filtros__plegable { height: 75dvh; max-height: none; }
+  .panel-filtros .panel-filtros__contenido { min-height: calc(75dvh - 1.25rem); align-content: start; grid-auto-rows: max-content; }
+  .app:has(.panel-filtros) :is(.linea-tiempo, .indicador-filtro) { top: calc(var(--alto-cabecera) + var(--alto-filtros) + var(--s2)); }
+}
+@media (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
+  .panel-filtros { transition: top .25s cubic-bezier(.32, .72, 0, 1); }
+}
+/* En móvil, al bajar la barra se mete bajo la cabecera, que no se mueve. */
+@media (max-width: 47.99rem) {
+  .panel-filtros.panel-filtros--oculta:not(.panel-filtros--abierto, :focus-within) { top: calc(var(--alto-cabecera) - var(--alto-filtros) - 2px); }
+  .app:has(.panel-filtros--oculta) :is(.linea-tiempo, .indicador-filtro) { top: calc(var(--alto-cabecera) + var(--s2)); }
+}
+@media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  .app :is(.linea-tiempo, .indicador-filtro) { transition: top .25s cubic-bezier(.32, .72, 0, 1); }
+}
+
+/* Pie del panel: restablecer y, en móvil, ver resultados. */
+.panel-filtros__pie { display: grid; gap: var(--s2); margin-top: var(--s3); }
+.panel-filtros .panel-filtros__contenido .panel-filtros__restablecer { min-height: 2.75rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font-weight: 600; }
+.panel-filtros .panel-filtros__contenido .panel-filtros__restablecer:disabled { opacity: .45; cursor: default; }
+.panel-filtros .panel-filtros__contenido .panel-filtros__ver { margin: 0; }
+.panel-filtros__quitar { display: none; }
+@media (max-width: 63.99rem) {
+  .panel-filtros .panel-filtros__pie { position: sticky; bottom: 0; z-index: 2; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: var(--s3) calc(-1 * var(--s4)) 0; padding: var(--s3) var(--s4) calc(var(--s3) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .panel-filtros .panel-filtros__contenido { grid-template-rows: none; }
+  /* La barra: «Filtros» es una píldora con borde, alineada con el contenido de la página. */
+  .panel-filtros { grid-template-columns: auto auto; justify-content: space-between; align-items: center; padding-inline: var(--margen); }
+  :root { --alto-filtros: 3.75rem; }
+  .panel-filtros .panel-filtros__boton { grid-area: 1 / 1; width: auto; min-height: 2.75rem; margin-block: calc((var(--alto-filtros) - 2.75rem) / 2); padding-inline: var(--s4); border: 1px solid var(--line-strong); border-radius: 99px; font-size: .9375rem; }
+  .panel-filtros__flecha { display: none; }
+  .panel-filtros__quitar { grid-area: 1 / 2; display: block; min-height: 2.75rem; padding: 0; border: 0; background: none; font-size: .9375rem; font-weight: 600; text-decoration: underline; color: var(--brand); }
+}
+/* El pie queda abajo del todo aunque haya pocos filtros. */
+@media (max-width: 63.99rem) {
+  .panel-filtros .panel-filtros__contenido { display: flex; flex-direction: column; }
+  .panel-filtros .panel-filtros__contenido > * { flex: none; }
+  .panel-filtros .panel-filtros__contenido > .panel-filtros__pie { margin-top: auto; }
+}

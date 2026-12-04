@@ -1,7 +1,7 @@
 /** Textos de la página legal. Si la web empieza a guardar datos, usar cookies o ganar dinero, hay que rehacerlos. */
 export const APARTADOS: { titulo: string; parrafos: string[] }[] = [
   { titulo: "Qué es esta web", parrafos: [
-    "Política Accesible Española es un proyecto independiente, gratuito y sin publicidad. No es una web oficial ni tiene relación con el Gobierno, el Congreso, el BOE ni ningún partido.",
+    "PoliticAAAE es un proyecto independiente, gratuito y sin publicidad. No es una web oficial ni tiene relación con el Gobierno, el Congreso, el BOE ni ningún partido.",
     "Su único fin es informar. No es asesoramiento jurídico, fiscal ni laboral.",
   ] },
   { titulo: "Textos generados con inteligencia artificial", parrafos: [

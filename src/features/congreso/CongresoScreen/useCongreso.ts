@@ -5,6 +5,7 @@ import { useDataset } from "../../../shared/data/useDataset.ts";
 import { desdeMandato, gobiernoDe, mandatoDe, mandatosCon, GOBIERNOS, MANDATOS } from "../../../shared/gobiernos.ts";
 import { useInfiniteList } from "../../../shared/InfiniteScroll/useInfiniteList.ts";
 import { idDelEnlace } from "../../../shared/navegacion/fichaEnlazada.ts";
+import { buscarAsunto } from "../../../shared/services/codigos.ts";
 import { agrupar, contar } from "../../../shared/services/agrupar.ts";
 import type { Asunto, Estado } from "../../../shared/services/asuntos.ts";
 import { mesTitulo, plano } from "../../../shared/services/format.ts";
@@ -19,7 +20,7 @@ const gobiernoDeAsunto = (a: Asunto) => gobiernoDe(a.fecha).id;
 export function useCongreso() {
   const { asuntos, meta } = useDataset();
   const [fechaVista, setFechaVista] = useState("");
-  const [enlazada] = useState(() => asuntos.find((a) => a.id === idDelEnlace("ley")));
+  const [enlazada] = useState(() => buscarAsunto(asuntos, idDelEnlace("ley")));
   const f = useFiltros(gobiernoDe(fechaVista || asuntos[0]?.fecha || meta.actualizado).id,
     enlazada && !coincide("decididas", enlazada.estado) ? { estado: "todas", fijado: gobiernoDeAsunto(enlazada) } : null);
   const { estado, tema, clase, partido, sentido, perfiles, fijado } = f;

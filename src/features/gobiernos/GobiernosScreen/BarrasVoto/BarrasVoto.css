@@ -1,0 +1,31 @@
+.barras__leyenda, .barras { margin: 0; padding: 0; list-style: none; }
+.barras__leyenda { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: .8125rem; color: var(--ink-2); }
+.barras__leyenda li { display: flex; align-items: center; gap: var(--s2); background: none; }
+.barras__leyenda li::before { content: ""; width: .75rem; height: .75rem; border-radius: 3px; }
+.barras__leyenda .barras__favor::before, .barras__barra .barras__favor { background: var(--v-favor); }
+.barras__leyenda .barras__resto::before, .barras__barra .barras__resto { background: var(--v-ausente); }
+.barras__leyenda .barras__contra::before, .barras__barra .barras__contra { background: var(--v-contra); }
+.barras { display: grid; gap: var(--s3); }
+.barras__fila { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+.barras__fila--apagada { opacity: .4; }
+.barras__nombre { font-weight: 600; }
+.barras__nombre small { font-weight: 400; color: var(--ink-2); }
+.barras__barra { display: flex; gap: 2px; height: .875rem; overflow: hidden; border-radius: 4px; }
+.barras__barra > span { min-width: 3px; flex-basis: 0; }
+.barras__cifras { display: flex; justify-content: space-between; font-size: .8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+@media (min-width: 48rem) {
+  .barras__fila { grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--s3); align-items: center; }
+  .barras__nombre { grid-row: span 2; line-height: 1.3; }
+  .barras__nombre small { display: block; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .barras__barra > span { transition: flex-grow .35s ease; }
+  .barras__fila { transition: opacity .25s ease; }
+}
+/* Se leen como texto; el subrayado de puntos dice que se pueden pulsar. */
+.barras__cifras button { min-height: 0; padding: 2px 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.barras__cifras button:hover { color: var(--brand); text-decoration-style: solid; }
+.barras__cifras button:disabled { color: inherit; opacity: 1; text-decoration: none; cursor: default; }
+@media (max-width: 47.99rem) {
+  .barras__cifras button { min-height: 2.25rem; }
+}

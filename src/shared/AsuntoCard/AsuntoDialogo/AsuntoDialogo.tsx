@@ -1,3 +1,5 @@
+import { estadoActual, rutaActual } from "../../navegacion/navegacion.ts";
+import { codigoDe } from "../../services/codigos.ts";
 import { AYUDAS, SIN_PLENO } from "../../Etiqueta/estados.ts";
 import { ESTADOS } from "../../Etiqueta/estados.ts";
 import { EnlaceBoe } from "../../EnlaceBoe/EnlaceBoe.tsx";
@@ -28,7 +30,7 @@ export function AsuntoDialogo({ asunto, onClose }: { asunto: Asunto; onClose: ()
   return (
     <Dialogo etiquetas={etiquetas} titulo={asunto.titulo} tono={ESTADOS[asunto.estado].tono} onClose={onClose}
       acciones={<>
-        <Compartir ruta={rutaDeFicha("ley", asunto.id)} />
+        <Compartir ruta={rutaDeFicha("ley", codigoDe(asunto), estadoActual().desde ?? rutaActual().split("/")[0])} />
         <PreguntarIA pregunta={`¿Qué cambia con esto? «${asunto.oficial}» (España).${asunto.boeUrl ? ` Texto oficial: ${asunto.boeUrl}` : " No consta publicado en el BOE."} Votada el ${fechaLarga(asunto.decisiva.fecha)}.`} />
       </>}>
       <p>{asunto.explicacion}</p>

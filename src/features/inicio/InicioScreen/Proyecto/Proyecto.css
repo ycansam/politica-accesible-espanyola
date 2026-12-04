@@ -9,3 +9,13 @@
 .proyecto__pasos h3 { margin: 0 0 var(--s2); font-size: 1.125rem; }
 .proyecto__pasos p { margin: 0; line-height: 1.5; color: var(--ink-2); }
 .proyecto__mas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s5); margin: 0; }
+@media (max-width: 47.99rem) {
+  .proyecto__codigo { display: none; }
+}
+@media (max-width: 47.99rem) {
+  .proyecto__titulo { margin-top: 0; font-size: 1.375rem; }
+  .proyecto__cifras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .proyecto ul { gap: var(--s3); }
+  .proyecto__cifras li { align-content: start; font-size: .8125rem; line-height: 1.3; }
+  .proyecto__cifras strong { font-size: 1.75rem; }
+}
