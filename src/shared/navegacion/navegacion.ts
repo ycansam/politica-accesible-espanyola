@@ -1,0 +1,40 @@
+import { useSyncExternalStore } from "react";
+import { rutaDeFicha, type TipoFicha } from "../services/enlaces.ts";
+
+const BASE = import.meta.env.BASE_URL;
+const CAMBIO = "rutacambiada";
+
+/** Lo que se recuerda al abrir una ficha desde dentro de la web: la pantalla en la que se estaba. */
+interface Estado { desde?: string }
+
+export const direccion = (ruta: string): string => `${BASE}${ruta}`;
+export const rutaActual = (): string => location.pathname.slice(BASE.length).replace(/\/$/, "");
+export const estadoActual = (): Estado => (history.state as Estado | null) ?? {};
+
+const avisar = () => window.dispatchEvent(new Event(CAMBIO));
+
+export function navegar(ruta: string, estado: Estado = {}, sustituir = false): void {
+  history[sustituir ? "replaceState" : "pushState"](estado, "", direccion(ruta));
+  avisar();
+}
+
+export function abrirFicha(tipo: TipoFicha, id: string): void {
+  navegar(rutaDeFicha(tipo, id), { desde: estadoActual().desde ?? rutaActual() });
+}
+
+/** Si se abrió desde la web se vuelve atrás; si se llegó por un enlace, queda la lista. */
+export function cerrarFicha(pantalla: string): void {
+  if (estadoActual().desde !== undefined) history.back();
+  else navegar(pantalla, {}, true);
+}
+
+const suscribir = (avisame: () => void) => {
+  window.addEventListener("popstate", avisame);
+  window.addEventListener(CAMBIO, avisame);
+  return () => {
+    window.removeEventListener("popstate", avisame);
+    window.removeEventListener(CAMBIO, avisame);
+  };
+};
+
+export const useRuta = (): string => useSyncExternalStore(suscribir, rutaActual);

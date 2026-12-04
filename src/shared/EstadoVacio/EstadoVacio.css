@@ -1,0 +1,1 @@
+.estado-vacio { display: grid; justify-items: center; gap: var(--s2); padding: var(--s6) var(--s4); text-align: center; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r-md); }

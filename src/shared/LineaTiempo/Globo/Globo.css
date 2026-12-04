@@ -1,0 +1,6 @@
+.globo { --w: 15rem; position: absolute; top: calc(100% - 4px); left: clamp(0px, var(--x) - var(--w) / 2, var(--ancho) - var(--w)); width: var(--w); margin: 0; padding: var(--s2) var(--s3); border-radius: var(--r-md); background: var(--ink); color: var(--surface); font-size: .8125rem; line-height: 1.4; text-align: center; box-shadow: 0 8px 20px rgb(22 24 29 / 22%); opacity: 0; visibility: hidden; pointer-events: none; }
+.globo--visible { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .globo { translate: 0 -4px; transition: opacity .2s ease, translate .2s ease, visibility .2s; }
+  .globo--visible { translate: 0 0; }
+}

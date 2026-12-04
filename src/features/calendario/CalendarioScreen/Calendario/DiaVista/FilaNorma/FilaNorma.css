@@ -1,0 +1,4 @@
+.fila-norma { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); width: 100%; text-align: left; border-color: var(--line); }
+.fila-norma:hover { border-color: var(--line-strong); }
+.fila-norma .etiqueta { align-self: center; }
+.fila-norma__titulo { flex: 1 1 14rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-weight: 600; line-height: 1.35; }

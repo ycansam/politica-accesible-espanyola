@@ -1,0 +1,7 @@
+.app { --margen: clamp(1rem, 3vw, 3rem); max-width: 120rem; margin: 0 auto; padding: 0 var(--margen) 5.5rem; }
+/* Con panel de filtros la página usa todo el ancho, para que el panel llegue al borde. */
+.app:has(.panel-filtros) { max-width: none; }
+.app__pie { margin-top: var(--s7); text-align: center; font-size: .875rem; }
+@media (min-width: 48rem) {
+  .app { padding-bottom: var(--s6); }
+}

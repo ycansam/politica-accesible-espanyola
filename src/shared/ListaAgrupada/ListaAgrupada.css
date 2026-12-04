@@ -1,0 +1,4 @@
+.lista-agrupada { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); scroll-margin-top: calc(var(--alto-cabecera) + 11rem); overflow-anchor: none; align-content: start; min-height: 100vh; }
+.lista-agrupada__titulo { margin: 0 0 var(--s3); font-size: .9375rem; font-weight: 600; color: var(--ink-2); }
+.lista-agrupada__rejilla { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--s4); }
+.lista-agrupada__fin { text-align: center; }

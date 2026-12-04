@@ -1,0 +1,11 @@
+.proyecto { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); text-align: center; }
+.proyecto__titulo { margin: var(--s4) 0 0; font-size: 1.75rem; }
+.proyecto ul { display: grid; gap: var(--s4); margin: 0; padding: 0; list-style: none; }
+.proyecto__cifras { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.proyecto__cifras li { display: grid; }
+.proyecto__cifras strong { font-size: 2.5rem; line-height: 1.1; color: var(--brand); }
+.proyecto__pasos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); text-align: left; }
+.proyecto__pasos li { padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.proyecto__pasos h3 { margin: 0 0 var(--s2); font-size: 1.125rem; }
+.proyecto__pasos p { margin: 0; line-height: 1.5; color: var(--ink-2); }
+.proyecto__mas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s5); margin: 0; }

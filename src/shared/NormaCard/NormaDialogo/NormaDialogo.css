@@ -1,0 +1,2 @@
+.norma-dialogo__boe { display: inline-flex; align-items: center; gap: var(--s2); min-height: 2.75rem; font-weight: 700; }
+.norma-dialogo__voto { border-top: 1px solid var(--line); margin-top: var(--s4); }

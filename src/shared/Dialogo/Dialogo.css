@@ -1,0 +1,28 @@
+.dialogo { width: 100%; height: 100dvh; max-width: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--surface); color: var(--ink); box-shadow: 0 24px 64px rgb(22 24 29 / 24%); }
+.dialogo::backdrop { background: rgb(22 24 29 / 55%); }
+.dialogo__caja { display: flex; flex-direction: column; height: 100%; max-height: inherit; overflow: hidden; outline: none; }
+/* Franja recta: la caja redondeada la recorta limpia en las esquinas. */
+.dialogo__caja::before { content: ""; flex: none; height: 4px; background: var(--franja, var(--brand)); }
+.dialogo--ok { --franja: var(--ok-ink); }
+.dialogo--ko { --franja: var(--ko-ink); }
+.dialogo--wait { --franja: var(--wait-ink); }
+.dialogo__cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+.dialogo__acciones { order: 1; display: flex; flex-basis: 100%; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.dialogo__acciones > * { margin: 0; }
+.dialogo__etiquetas { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.dialogo__cerrar { display: inline-flex; align-items: center; gap: var(--s2); }
+.dialogo__cerrar-texto { display: none; }
+.dialogo__cuerpo { overflow-y: auto; padding: var(--s4); min-height: 0; }
+.dialogo__cuerpo > p { margin: var(--s2) 0; }
+.dialogo__titulo { margin: 0; font-size: 1.375rem; line-height: 1.25; }
+@media (min-width: 48rem) {
+  .dialogo { width: min(68rem, 94vw); height: fit-content; max-height: 90dvh; margin: auto; border-radius: var(--r-lg); }
+  .dialogo__caja { max-height: 90dvh; border-radius: var(--r-lg); }
+  .dialogo__cerrar-texto { display: inline; }
+  .dialogo__acciones { order: 0; flex-basis: auto; }
+  .dialogo__cabecera, .dialogo__cuerpo { padding-inline: var(--s5); }
+}
+/* Con un modal abierto la página de detrás no se mueve; el hueco de la barra se conserva para que no salte. */
+html { scrollbar-gutter: stable; }
+html:has(dialog.dialogo[open]) { overflow: hidden; }
+.dialogo, .dialogo * { overscroll-behavior: contain; }

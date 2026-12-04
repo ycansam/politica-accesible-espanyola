@@ -1,0 +1,2 @@
+.leyes__tema { display: flex; align-items: center; gap: var(--s2); font-weight: 600; }
+.leyes__tema select { flex: 1; min-width: 0; }

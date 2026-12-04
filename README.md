@@ -1,0 +1,17 @@
+# Leyes de España, día a día
+
+Web no oficial: normas estatales del BOE por gobierno y por día, y votaciones del Congreso.
+
+## Comandos
+- `npm run update`: descarga el BOE (legislación consolidada y sumarios diarios, guardados en `data/boe-sumarios.json`), lee `data/congreso/` y genera `public/data/`.
+- `npm run download`: baja con Chrome las votaciones que falten a `data/congreso/`.
+- `npm run dev`: web local. `npm run build`: compila a `dist/`. `npm test`: pruebas del importador.
+
+## Mapa
+| Ruta | Qué hay |
+|---|---|
+| `ingest/` | Importador Node (`boe/`, `congreso/`) |
+| `src/app/` | Pantallas y navegación por hash |
+| `src/features/` | `congreso`, `leyes`, `calendario`, `gobiernos`, `glosario` |
+| `src/shared/` | Tipos, gobiernos, carga de datos, tarjetas, diálogos, scroll infinito |
+| `docs/` | Índice en `docs/README.md` |

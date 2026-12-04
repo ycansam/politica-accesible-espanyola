@@ -1,0 +1,7 @@
+.hemiciclo { display: block; width: 100%; }
+.hemiciclo__seat { transition: opacity 0.15s; }
+.hemiciclo__seat--apoya { fill: var(--v-favor); }
+.hemiciclo__seat--rechaza { fill: var(--v-contra); }
+.hemiciclo__seat--abstiene { fill: var(--v-abst); }
+.hemiciclo__seat--ausente { fill: var(--v-ausente); }
+.hemiciclo__seat--apagado { opacity: 0.12; }

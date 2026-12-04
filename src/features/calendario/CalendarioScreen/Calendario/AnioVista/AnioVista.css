@@ -1,0 +1,10 @@
+.mini-anio { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: var(--s2); }
+.mini-mes { display: grid; align-content: start; gap: var(--s2); padding: var(--s2); border: 0; background: #f6f7f9; text-align: left; border-radius: 1rem; }
+.mini-mes:hover { background: #eef0f4; box-shadow: inset 0 0 0 2px var(--brand); }
+.mini-mes__titulo { display: flex; justify-content: space-between; align-items: center; gap: var(--s1); color: var(--ink); font-size: .9375rem; }
+.mini-mes__total { min-width: 1.5rem; padding: 0 .35rem; border-radius: 999px; background: var(--surface); color: var(--brand); font-size: .75rem; font-weight: 800; text-align: center; }
+.mini-mes__dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; font-size: .625rem; color: var(--ink-2); }
+.mini-mes__dias > span { display: grid; place-items: center; aspect-ratio: 1; border-radius: .3rem; }
+.mini-mes__dias > .tono-1, .mini-mes__dias > .tono-2, .mini-mes__dias > .tono-3 { color: #000; font-weight: 700; }
+.mini-mes__dias > .tono-4 { color: #fff; font-weight: 700; }
+.mini-mes__dias > .mini-mes__hoy { box-shadow: inset 0 0 0 1.5px var(--ink); }

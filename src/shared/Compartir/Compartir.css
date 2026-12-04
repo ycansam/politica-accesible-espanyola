@@ -1,0 +1,8 @@
+.compartir { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.compartir__boton { display: inline-flex; align-items: center; gap: var(--s2); border-radius: var(--r-md); font-size: .875rem; font-weight: 600; color: var(--brand); }
+.compartir__toast { position: fixed; z-index: 5; left: 0; right: 0; bottom: var(--s5); width: fit-content; max-width: 92vw; margin-inline: auto; padding: var(--s3) var(--s4); border-radius: var(--r-md); background: var(--ink); color: var(--surface); box-shadow: 0 8px 24px rgb(22 24 29 / 30%); font-size: .9375rem; overflow-wrap: anywhere; user-select: text; }
+.compartir__toast:empty { padding: 0; background: none; box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .compartir__toast { animation: compartir-toast .25s ease; }
+}
+@keyframes compartir-toast { from { opacity: 0; transform: translateY(8px); } }

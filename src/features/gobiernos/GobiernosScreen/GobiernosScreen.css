@@ -1,0 +1,6 @@
+.gobiernos__periodo { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); margin: 0; font-size: .9375rem; color: var(--ink-2); }
+.gobiernos__periodo button { min-height: 0; padding: 0; border: 0; background: none; font-size: .875rem; color: var(--brand); text-decoration: underline; }
+.gobiernos__nota { font-size: .875rem; color: var(--ink-2); }
+.gobiernos__nota summary { min-height: 2.75rem; padding-top: var(--s2); cursor: pointer; color: var(--brand); }
+/* Un mismo ritmo en todo el panel: aire entre bloques, poco dentro de cada uno. */
+.gobiernos__filtros { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding: var(--s2) 0 var(--s5); }

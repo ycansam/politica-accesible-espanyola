@@ -1,0 +1,9 @@
+.esqueleto { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--s4); width: 100%; }
+.esqueleto__tarjeta { display: grid; gap: var(--s3); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.esqueleto__tarjeta span { height: 1rem; border-radius: var(--r-sm); background: var(--line); }
+.esqueleto__tarjeta span:first-child { width: 40%; }
+.esqueleto__tarjeta span:last-child { width: 70%; }
+@media (prefers-reduced-motion: no-preference) {
+  .esqueleto__tarjeta span { animation: esqueleto-brillo 1.2s ease-in-out infinite alternate; }
+}
+@keyframes esqueleto-brillo { to { opacity: .45; } }

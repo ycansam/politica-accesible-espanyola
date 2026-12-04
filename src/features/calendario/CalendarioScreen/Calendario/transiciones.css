@@ -1,0 +1,15 @@
+/* El marco cambia de tamaño con suavidad y su contenido se acerca, se aleja o se desliza. */
+.marco { view-transition-name: marco; }
+.marco__vista { view-transition-name: vista; }
+::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+::view-transition-old(marco), ::view-transition-new(marco), ::view-transition-old(vista), ::view-transition-new(vista) {
+  height: 100%; object-fit: none; object-position: top; overflow: clip;
+}
+::view-transition-old(vista) { animation: .18s ease both vista-fuera; }
+::view-transition-new(vista) { animation: .38s cubic-bezier(.32, .72, 0, 1) both vista-dentro; }
+:root[data-movimiento="alejar"] { --entra: scale(1.18); --sale: scale(.85); }
+:root[data-movimiento="acercar"] { --entra: scale(.85); --sale: scale(1.18); }
+:root[data-movimiento="anterior"] { --entra: translateX(-3rem); --sale: translateX(3rem); }
+:root[data-movimiento="siguiente"] { --entra: translateX(3rem); --sale: translateX(-3rem); }
+@keyframes vista-fuera { to { opacity: 0; transform: var(--sale); } }
+@keyframes vista-dentro { from { opacity: 0; transform: var(--entra); } }

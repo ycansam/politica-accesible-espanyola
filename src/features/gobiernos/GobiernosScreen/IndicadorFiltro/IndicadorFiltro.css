@@ -1,0 +1,2 @@
+.indicador-filtro { position: sticky; top: var(--alto-cabecera); z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2) var(--s3); min-height: 3rem; margin-bottom: var(--s3); padding: var(--s2) var(--s3); border: 1px solid var(--brand); border-radius: var(--r-md); background: var(--tag-ley-bg); font-size: .875rem; }
+.indicador-filtro__quitar { min-height: 2rem; border: 0; background: none; color: var(--brand); font-weight: 600; text-decoration: underline; }

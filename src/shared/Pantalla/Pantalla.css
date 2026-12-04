@@ -1,0 +1,13 @@
+.pantalla { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.pantalla__titulo { margin: 0; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1.15; font-weight: 800; }
+.pantalla__subtitulo { margin: var(--s2) 0 0; max-width: 70ch; color: var(--ink-2); }
+.pantalla__nota { margin-top: var(--s1); max-width: 90ch; font-size: .875rem; color: var(--ink-2); }
+.pantalla__nota-tag { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; cursor: pointer; color: var(--brand); }
+.pantalla__nota-texto { margin: 0; }
+.pantalla__nota-texto strong { font-weight: 600; }
+.pantalla__principal { grid-row: 2; }
+@media (min-width: 64rem) {
+  .pantalla--lateral { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s5); align-items: start; }
+  .pantalla__principal { grid-column: 1; grid-row: 1; }
+}
+.pantalla__principal--centrado { width: 100%; max-width: 60rem; justify-self: center; }

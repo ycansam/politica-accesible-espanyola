@@ -1,0 +1,4 @@
+.leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s4); list-style: none; margin: 0; padding: var(--s3) 0 0; border-top: 1px solid var(--line); font-size: .875rem; color: var(--ink-2); }
+.leyenda li { display: flex; align-items: center; gap: var(--s2); }
+.leyenda__marca { width: 1.125rem; height: 1.125rem; border-radius: .3rem; }
+.leyenda__marca--hoy { box-shadow: inset 0 0 0 2px var(--ink); }

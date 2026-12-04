@@ -1,0 +1,21 @@
+.linea-tiempo { margin-top: var(--s3); position: sticky; top: calc(var(--alto-cabecera) + var(--s5)); z-index: 3; min-width: 0; padding: var(--s3) var(--s4) var(--s2); background: var(--surface); border-radius: var(--r-lg); box-shadow: 0 calc(-1 * var(--s5) - 1px) 0 var(--bg), 0 1px 3px rgb(22 24 29 / 10%); }
+.linea-tiempo__gobiernos { display: flex; gap: var(--s3); list-style: none; margin: 0; padding: 0; overflow-x: auto; }
+.linea-tiempo__gobiernos > li { flex-shrink: 0; }
+.linea-tiempo__nombre { display: flex; align-items: center; gap: 6px; margin: 0 0 var(--s2); font-size: .875rem; font-weight: 700; white-space: nowrap; }
+.linea-tiempo__nombre::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--partido); }
+.linea-tiempo__nombre small { font-size: .8125rem; font-weight: 500; color: var(--ink-2); }
+.linea-tiempo__mandatos { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.linea-tiempo__mandatos li { flex: 1; }
+.linea-tiempo__mandatos li:first-child button::before { border-radius: 99px 0 0 99px; }
+.linea-tiempo__mandatos li:last-child button::before { border-radius: 0 99px 99px 0; }
+.linea-tiempo__mandatos li:only-child button::before { border-radius: 99px; }
+.linea-tiempo__mandatos button { display: grid; justify-items: center; gap: var(--s2); width: 100%; min-height: 2.75rem; padding: 0; border: 0; border-radius: var(--r-sm); background: none; font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; }
+.linea-tiempo__mandatos button::before { content: ""; justify-self: stretch; height: 8px; background: linear-gradient(var(--partido), var(--partido)) 0 0 / var(--lleno) 100% no-repeat, color-mix(in srgb, var(--partido) 16%, var(--surface)); }
+.linea-tiempo__mandatos button span { padding: 2px 8px; border-radius: 99px; }
+.linea-tiempo__mandatos button:hover span { background: var(--bg); color: var(--ink); }
+.linea-tiempo__mandatos button[aria-current] span { background: var(--ink); color: var(--surface); font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .linea-tiempo__mandatos button::before { transition: transform .2s ease; }
+  .linea-tiempo__mandatos button:hover::before { transform: scaleY(1.5); }
+  .linea-tiempo__mandatos button span { transition: background-color .25s ease, color .25s ease; }
+}

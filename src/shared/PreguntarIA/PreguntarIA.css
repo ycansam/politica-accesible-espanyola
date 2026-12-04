@@ -1,0 +1,8 @@
+.preguntar-ia__boton { display: inline-flex; align-items: center; gap: var(--s1); font-size: .875rem; font-weight: 600; color: var(--brand); }
+.preguntar-ia__aviso { width: min(30rem, 92vw); padding: var(--s5); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); }
+.preguntar-ia__aviso::backdrop { background: rgb(22 24 29 / 55%); }
+.preguntar-ia__aviso h2 { margin: 0 0 var(--s3); font-size: 1.2rem; }
+.preguntar-ia__aviso p { margin: 0 0 var(--s3); font-size: .9375rem; }
+.preguntar-ia__aviso .preguntar-ia__alerta { font-weight: 700; color: var(--ko-ink); }
+.preguntar-ia__botones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); }
+.preguntar-ia__continuar { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--s3); border-radius: var(--r-md); background: var(--brand); color: var(--surface); font-weight: 600; text-decoration: none; }

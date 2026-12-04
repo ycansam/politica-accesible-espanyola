@@ -1,0 +1,11 @@
+.legislaturas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.legislaturas__fila { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: var(--s1); width: 100%; height: 100%; text-align: left; }
+.legislaturas__fila:hover { background: var(--tag-ley-bg); }
+.legislaturas__fila[aria-pressed="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 2px var(--brand); }
+.legislaturas__nombre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); font-size: .9375rem; }
+.legislaturas__color { width: .75rem; height: .75rem; border-radius: 50%; }
+.legislaturas__barra { display: flex; gap: 2px; height: .625rem; overflow: hidden; border-radius: 4px; }
+.legislaturas__si { background: var(--v-favor); }
+.legislaturas__no { background: var(--v-contra); }
+.legislaturas__resto { background: var(--v-ausente); }
+.legislaturas__cifras { font-size: .8125rem; color: var(--ink-2); }

@@ -1,0 +1,10 @@
+.perfiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); min-width: 0; }
+.perfiles__etiqueta { font-weight: 600; }
+.perfiles__abrir { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); text-align: left; }
+.perfiles__lista { max-height: 17rem; overflow-y: auto; margin: 0; padding: var(--s1); list-style: none; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
+/* El panel de filtros apila sus «label»: aquí la casilla va al lado del texto. */
+.perfiles .perfiles__lista .perfiles__opcion { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s2); min-height: 2.5rem; padding: var(--s1) var(--s2); border-radius: var(--r-md); font-weight: 400; cursor: pointer; }
+.perfiles .perfiles__lista .perfiles__opcion:hover { background: var(--tag-ley-bg); }
+.perfiles__opcion input { width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--brand); }
+.perfiles__caja { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.perfiles__caja .perfiles__ficha { min-height: 0; padding: var(--s1) var(--s3); border: 0; border-radius: 999px; background: var(--brand); color: var(--surface); font-size: .875rem; text-align: left; }

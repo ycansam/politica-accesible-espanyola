@@ -1,0 +1,1 @@
+.banda-gobierno { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); margin: 0; padding: var(--s1) var(--s3); border: 0 solid; border-left-width: 4px; font-size: 1rem; }

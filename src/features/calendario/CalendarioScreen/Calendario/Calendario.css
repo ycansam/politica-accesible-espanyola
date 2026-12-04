@@ -1,0 +1,18 @@
+/* Un color por tramo, de menos a más. */
+.tono-1 { background: #a8d8ff; color: #000; }
+.tono-2 { background: #34c759; color: #000; }
+.tono-3 { background: #ff9f0a; color: #000; }
+.tono-4 { background: #8b2fc9; color: #fff; }
+
+.marco { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); background: var(--surface); border-radius: 1.5rem; padding: var(--s4); box-shadow: 0 1px 2px rgb(16 24 40 / .06), 0 12px 32px rgb(16 24 40 / .09); }
+.marco__barra { display: flex; align-items: center; gap: var(--s3); }
+.marco__atras { display: flex; align-items: center; gap: var(--s1); border: 0; border-radius: 999px; background: #eef0f4; color: var(--brand); font-weight: 700; }
+.marco__hoy { margin-left: auto; border: 0; background: none; color: var(--brand); font-weight: 700; }
+.marco__nav { display: flex; align-items: center; gap: var(--s2); }
+.marco__nav button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: #eef0f4; color: var(--brand); }
+.marco__nav button:hover, .marco__atras:hover, .marco__hoy:hover { background: #dce6fb; }
+.marco__titulo { flex: 1; margin: 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.marco__titulo span { font-weight: 400; color: var(--ink-2); }
+@media (min-width: 48rem) {
+  .marco { position: sticky; top: calc(var(--alto-cabecera) + var(--s3)); max-height: calc(100vh - var(--alto-cabecera) - 2 * var(--s3)); overflow-y: auto; }
+}

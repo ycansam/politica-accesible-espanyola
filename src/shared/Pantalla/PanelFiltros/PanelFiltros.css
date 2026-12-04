@@ -1,0 +1,96 @@
+.panel-filtros { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.panel-filtros__boton { display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: 3rem; padding-inline: var(--s3); border: 0; background: none; font-size: 1.0625rem; font-weight: 700; color: var(--brand); white-space: nowrap; }
+.panel-filtros__boton:hover { background: var(--tag-ley-bg); }
+.panel-filtros__flecha { display: inline-flex; margin-left: auto; transform: rotate(90deg); }
+.panel-filtros--abierto .panel-filtros__flecha { transform: rotate(-90deg); }
+.panel-filtros__plegable { display: grid; grid-template-rows: 0fr; visibility: hidden; opacity: 0; }
+.panel-filtros--abierto .panel-filtros__plegable { grid-template-rows: 1fr; visibility: visible; opacity: 1; }
+.panel-filtros__recorte { min-height: 0; overflow: hidden; }
+.panel-filtros__contenido { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--s2); padding: var(--s3) 3px var(--s4); }
+.panel-filtros__contenido .barra-filtros { gap: var(--s1); }
+.panel-filtros__contenido p { margin: 0; }
+.panel-filtros__contenido .marcador { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); overflow: visible; }
+.panel-filtros__contenido .marcador__opcion { border-color: transparent; background: none; display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; }
+.panel-filtros__contenido .marcador__texto { font-size: 1rem; }
+.panel-filtros__contenido .marcador__numero { font-size: 1.25rem; }
+.panel-filtros__contenido .barra-filtros { flex-direction: column; flex-wrap: nowrap; align-items: stretch; padding-block: 0; }
+.panel-filtros__contenido .barra-filtros > * { flex: none; }
+.panel-filtros__contenido .barra-filtros label { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); font-weight: 600; }
+.panel-filtros__contenido .barra-filtros select { width: 100%; font-weight: 400; }
+.panel-filtros__contenido .segmentado { flex-wrap: wrap; overflow: visible; }
+.panel-filtros__contenido .segmentado__opcion { flex: 1 0 auto; }
+
+.panel-filtros__contenido .marcador__opcion:hover { background: var(--tag-ley-bg); }
+.panel-filtros__contenido .marcador__opcion[aria-pressed="true"] { background: var(--surface); }
+
+@media (min-width: 64rem) {
+  .panel-filtros { grid-column: 2; grid-row: 1; position: sticky; top: var(--alto-cabecera); height: calc(100vh - var(--alto-cabecera)); width: 3.5rem; margin: calc(-1 * var(--s5)) calc(-1 * var(--margen)) 0 0; padding-top: var(--s3); overflow: hidden auto; overscroll-behavior: contain; border-bottom: 0; border-left: 1px solid var(--line); padding-left: var(--s2); }
+  .panel-filtros--abierto { width: 20rem; padding-inline: var(--s4) var(--s3); }
+  .panel-filtros__flecha { transform: rotate(180deg); }
+  .panel-filtros--abierto .panel-filtros__flecha { transform: none; }
+  .panel-filtros:not(.panel-filtros--abierto) .panel-filtros__rotulo, .panel-filtros:not(.panel-filtros--abierto) .panel-filtros__flecha { display: none; }
+  /* Plegado solo se estrecha: el contenido conserva su ancho para que no se recoloque mientras se mueve. */
+  .panel-filtros__plegable { grid-template-rows: 1fr; }
+  .panel-filtros__contenido { width: 17.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel-filtros { transition: width .35s cubic-bezier(.22, 1, .36, 1), padding .35s cubic-bezier(.22, 1, .36, 1); }
+  .panel-filtros__boton, .panel-filtros__contenido .marcador__opcion { transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .panel-filtros__flecha { transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+  .panel-filtros__plegable { transition: grid-template-rows .35s cubic-bezier(.22, 1, .36, 1), opacity .25s ease, visibility .35s; }
+}
+.panel-filtros__numero { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding-inline: var(--s1); border-radius: 99px; background: var(--brand); color: var(--surface); font-size: .875rem; }
+/* Plegado en escritorio: el número va sobre el icono. */
+@media (min-width: 64rem) {
+  .panel-filtros:not(.panel-filtros--abierto) .panel-filtros__boton { position: relative; justify-content: center; padding-inline: 0; }
+  .panel-filtros:not(.panel-filtros--abierto) .panel-filtros__numero { position: absolute; top: 0; right: 0; min-width: 1.25rem; height: 1.25rem; font-size: .75rem; }
+}
+
+/* En escritorio todo debe caber sin desplazar el panel: se reparte en columnas, sin encoger los botones. */
+@media (min-width: 64rem) {
+  .panel-filtros__contenido { gap: 0; padding-block: var(--s1) var(--s2); }
+  .panel-filtros__contenido .barra-filtros { gap: 0; }
+  .panel-filtros__contenido .marca-filtro { gap: var(--s1); padding: var(--s1); }
+  .panel-filtros__contenido .marcador { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--s1) 0 0; }
+  .panel-filtros__contenido .marcador__opcion { gap: var(--s1); padding-inline: var(--s2); }
+  .panel-filtros__contenido .marcador__opcion--decididas { grid-column: 1 / -1; }
+  .panel-filtros__contenido .marcador__texto { font-size: .9375rem; }
+  .panel-filtros__contenido .marcador__numero { font-size: 1.0625rem; }
+  .panel-filtros__contenido .segmentado { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); padding: 0; }
+  .panel-filtros__contenido .segmentado__opcion { padding-inline: var(--s1); }
+  .panel-filtros__contenido .filtro-partido { gap: var(--s2); }
+}
+@media (min-width: 64rem) {
+  .panel-filtros__contenido .segmentado:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel-filtros__contenido .segmentado:has(> :nth-child(4)) > * { white-space: normal; line-height: 1.2; }
+}
+/* En dos columnas, el nombre va encima de la cifra para que no se pisen. */
+@media (min-width: 64rem) {
+  .panel-filtros__contenido .marcador__opcion:not(.marcador__opcion--decididas) { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.25; }
+}
+@media (min-width: 64rem) {
+  .panel-filtros__contenido .marcador { gap: var(--s2); padding-block: var(--s2); }
+  .panel-filtros__contenido .marcador__opcion { min-height: 3rem; padding-inline: var(--s3); }
+}
+@media (min-width: 64rem) and (min-height: 53rem) {
+  .panel-filtros__contenido .marcador { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+  .panel-filtros__contenido .marcador__opcion:not(.marcador__opcion--decididas) { flex-direction: row; justify-content: space-between; align-items: center; min-height: 2.75rem; }
+  .panel-filtros__contenido .marcador__texto { font-size: 1rem; }
+  .panel-filtros__contenido .marcador__numero { font-size: 1.25rem; }
+}
+/* Abierto, las listas desplegables pueden sobresalir del contenido. */
+@media (min-width: 64rem) {
+  .panel-filtros--abierto .panel-filtros__recorte { overflow: visible; }
+}
+
+/* Los filtros acompañan: pesos y colores suaves para no competir con la lista. Va al final para mandar. */
+.panel-filtros .panel-filtros__boton { font-size: 1rem; font-weight: 600; color: var(--ink-2); }
+.panel-filtros .panel-filtros__contenido { font-size: .9375rem; }
+.panel-filtros .panel-filtros__contenido :is(button, input, select) { font-size: .9375rem; }
+.panel-filtros .panel-filtros__contenido :is(label, .plegable__boton, .marcador__texto, .segmentado__opcion) { font-weight: 500; }
+.panel-filtros .panel-filtros__contenido .marcador__numero { font-size: .9375rem; font-weight: 600; }
+.panel-filtros .panel-filtros__contenido .marcador__texto { font-size: .9375rem; }
+.panel-filtros .panel-filtros__contenido .marcador__opcion[aria-pressed="true"] { box-shadow: none; }
+.panel-filtros .panel-filtros__contenido .segmentado__opcion[aria-pressed="true"] { background: var(--tag-ley-bg); color: var(--brand); }
+.panel-filtros .marca-filtro--activo { border-width: 2px; border-color: var(--line-strong); background: none; }
+.panel-filtros .marca-filtro__rotulo { background: var(--tag-ley-bg); color: var(--brand); font-weight: 600; }

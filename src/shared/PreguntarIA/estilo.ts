@@ -1,0 +1,2 @@
+/** Cómo se le pide que conteste, igual desde cualquier página. */
+export const ESTILO = "Contesta en español, claro y directo, sin tecnicismos ni irte por las ramas, con esta estructura: 1) qué es, explicado para entenderlo sin saber nada del tema; 2) su finalidad: qué problema intenta resolver y para qué se hace; 3) a quién afecta; 4) como mucho tres puntos cortos sobre lo que cambia; 5) un ejemplo. Máximo 200 palabras. Si no puedes comprobar algo, dilo.";

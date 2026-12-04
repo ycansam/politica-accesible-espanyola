@@ -1,0 +1,14 @@
+.sencillo { display: grid; gap: var(--s6); }
+.sencillo__titulo { margin: 0 0 var(--s3); font-size: 1.25rem; }
+.sencillo__camino { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.sencillo__paso { display: grid; align-content: start; gap: var(--s1); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); counter-increment: paso; }
+.sencillo__paso::before { content: counter(paso); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--tag-ley-bg); color: var(--brand); font-weight: 700; }
+.sencillo__paso span { color: var(--ink-2); font-size: .9375rem; }
+.sencillo__duda { padding: 0 var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.sencillo__duda + .sencillo__duda { margin-top: var(--s2); }
+.sencillo__duda summary { padding-block: var(--s3); cursor: pointer; font-weight: 600; }
+.sencillo__duda p { margin: 0 0 var(--s3); }
+.sencillo__ejemplo { padding: var(--s2) var(--s3); background: var(--bg); border-radius: var(--r-sm); }
+@media (min-width: 48rem) {
+  .sencillo__camino { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

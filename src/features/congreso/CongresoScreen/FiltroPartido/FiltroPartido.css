@@ -1,0 +1,16 @@
+.filtro-partido { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); min-width: 0; }
+.filtro-partido__sentido { margin: 0; padding: 0; border: 0; min-width: 0; }
+.filtro-partido__sentido legend { padding: 0; margin-bottom: var(--s1); font-weight: 600; }
+/* Tres opciones iguales dentro de un mismo carril. */
+.filtro-partido__sentido div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1); padding: var(--s1); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-md); }
+.filtro-partido__sentido button { padding-inline: var(--s1); border: 0; border-radius: var(--r-sm); font-size: .9375rem; font-weight: 600; white-space: nowrap; }
+.filtro-partido__sentido button:hover { background: var(--bg); }
+.filtro-partido__sentido button[aria-pressed="true"] { color: var(--surface); background: var(--brand); }
+.filtro-partido__sentido .filtro-partido__favor[aria-pressed="true"] { background: var(--ok-ink); }
+.filtro-partido__sentido .filtro-partido__contra[aria-pressed="true"] { background: var(--ko-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .filtro-partido__sentido button { transition: background-color .2s ease, color .2s ease; }
+}
+.filtro-partido__sentido:disabled legend { color: var(--ink-2); font-weight: 400; }
+.filtro-partido__sentido:disabled div { background: transparent; border-style: dashed; }
+.filtro-partido__sentido:disabled button { cursor: not-allowed; background: none; color: var(--ink-2); opacity: .55; }

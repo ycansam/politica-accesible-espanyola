@@ -1,0 +1,4 @@
+.segmentado { display: flex; gap: var(--s1); max-width: 100%; overflow-x: auto; padding: 3px; }
+.segmentado__opcion { white-space: nowrap; font-weight: 600; }
+.segmentado__opcion[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.segmentado__cuenta { font-weight: 400; }

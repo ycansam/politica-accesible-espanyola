@@ -1,0 +1,10 @@
+.voto-detalle { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: start; margin-block: var(--s3); }
+.voto-detalle__hemiciclo { width: 100%; max-width: 22rem; margin-inline: auto; text-align: center; }
+.voto-detalle__colores { display: flex; justify-content: center; align-items: center; gap: var(--s2); margin-top: var(--s2); }
+.voto-detalle__colores button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.voto-detalle__titulo { margin: 0 0 var(--s2); font-size: 1.125rem; }
+@media (min-width: 48rem) {
+  .voto-detalle { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s6); }
+  .voto-detalle__resultado, .voto-detalle__hemiciclo { grid-column: 1; max-width: none; }
+  .voto-detalle__partidos { grid-column: 2; grid-row: 1 / span 2; }
+}

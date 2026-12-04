@@ -1,0 +1,4 @@
+.calendario { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-items: start; }
+@media (min-width: 48rem) {
+  .calendario { grid-template-columns: minmax(20rem, 2fr) 3fr; }
+}

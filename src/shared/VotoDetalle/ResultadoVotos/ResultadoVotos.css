@@ -1,0 +1,5 @@
+.resultado p { margin: var(--s1) 0; }
+.resultado__marcador { display: flex; justify-content: space-between; gap: var(--s3); font-weight: 700; }
+.resultado__marcador strong { font-size: 2rem; font-weight: 800; }
+.resultado__favor { color: var(--ok-ink); }
+.resultado__contra { color: var(--ko-ink); }

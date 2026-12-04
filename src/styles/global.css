@@ -1,0 +1,24 @@
+:root {
+  --bg: #f6f7f9; --surface: #fff; --ink: #16181d; --ink-2: #4a5160; --line: #e2e5ea; --line-strong: #c9ced6; --brand: #1d3f8f;
+  --ok-ink: #116a3a; --ok-bg: #e6f4ea; --ko-ink: #b42318; --ko-bg: #fde8e7; --wait-ink: #3d4b63; --wait-bg: #eaeef4;
+  --v-favor: #1a7f4b; --v-contra: #c4321f; --v-abst: #7d8594; --v-ausente: #dfe3e8;
+  --tag-urg-ink: #7a4b00; --tag-urg-bg: #fdf3d8; --tag-ley-ink: #1d3f8f; --tag-ley-bg: #e8eefb; --tag-otro-ink: #3d4451; --tag-otro-bg: #eef0f3;
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem;
+  --alto-cabecera: 4.25rem; --r-sm: 6px; --r-md: 10px; --r-lg: 16px;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 100%; color: var(--ink); background: var(--bg);
+}
+* { box-sizing: border-box; }
+/* Barras de desplazamiento finas y sin carril, del tono de las líneas de la página. */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+body { margin: 0; font-size: 1.0625rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+a { color: var(--brand); }
+button, input, select { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: var(--s2) var(--s3); min-height: 2.75rem; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.muted { color: var(--ink-2); font-size: .875rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

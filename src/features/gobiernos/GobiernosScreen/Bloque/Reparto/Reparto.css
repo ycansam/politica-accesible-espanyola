@@ -1,0 +1,14 @@
+.reparto { margin: 0; padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.reparto__total { margin-bottom: var(--s3); color: var(--ink-2); }
+.reparto__total strong { font-size: 2.5rem; color: var(--ink); }
+.reparto__barra { display: flex; gap: 2px; height: 1.5rem; overflow: hidden; border-radius: var(--r-sm); }
+.reparto__tramo { min-width: 4px; }
+.reparto__tramo--ok { background: var(--v-favor); }
+.reparto__tramo--ko { background: var(--v-contra); }
+.reparto__tramo--wait { background: var(--v-abst); }
+.reparto__tramo--otro { background: var(--v-ausente); }
+.reparto__leyenda { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); margin: var(--s3) 0 0; padding: 0; list-style: none; }
+.reparto__leyenda li { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: var(--s2); }
+.reparto__leyenda strong { font-size: 1.5rem; line-height: 1.2; }
+.reparto__leyenda li > span:last-child { grid-column: 2; font-size: .875rem; color: var(--ink-2); }
+.reparto__punto { width: .75rem; height: .75rem; border-radius: 50%; }

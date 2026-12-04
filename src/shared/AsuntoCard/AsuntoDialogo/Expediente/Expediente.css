@@ -1,0 +1,6 @@
+.expediente h3 { margin: var(--s4) 0 var(--s2); font-size: 1.125rem; }
+.expediente a { display: inline-flex; align-items: center; gap: var(--s1); font-weight: 700; min-height: 2rem; }
+.expediente summary { cursor: pointer; font-weight: 700; color: var(--brand); padding-block: var(--s2); }
+.expediente__pasos { list-style: none; margin: 0; padding: 0 0 0 var(--s4); border-left: 2px solid var(--line-strong); display: grid; gap: var(--s3); }
+.expediente__pasos li { position: relative; display: grid; }
+.expediente__pasos li::before { content: ""; position: absolute; left: calc(-1 * var(--s4) - 5px); top: .5rem; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }

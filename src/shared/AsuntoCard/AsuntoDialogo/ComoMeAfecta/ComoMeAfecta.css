@@ -1,0 +1,8 @@
+.afecta { padding: var(--s4); background: #f3f6fd; border-radius: var(--r-lg); }
+.afecta p { margin: 0 0 var(--s3); }
+.afecta__titulo { margin: 0 0 var(--s2); font-size: 1.0625rem; }
+.afecta__lista { display: grid; gap: var(--s2); margin: 0 0 var(--s3); }
+.afecta__lista div { padding: var(--s2) var(--s3); background: var(--surface); border-radius: var(--r-md); }
+.afecta__lista dt { font-weight: 700; color: var(--brand); }
+.afecta__lista dd { margin: 0; }
+.afecta p.afecta__aviso { margin: 0; font-size: .8125rem; }

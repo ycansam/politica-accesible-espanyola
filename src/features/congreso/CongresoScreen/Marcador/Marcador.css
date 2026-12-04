@@ -1,0 +1,13 @@
+.marcador { display: flex; gap: var(--s2); overflow-x: auto; padding: 3px; }
+.marcador__opcion { display: grid; justify-items: start; flex: 0 0 auto; text-align: left; color: var(--tono, var(--ink)); }
+.marcador__opcion--decididas { --tono: var(--brand); }
+.marcador__opcion--adelante { --tono: var(--ok-ink); }
+.marcador__opcion--fracaso { --tono: var(--ko-ink); }
+.marcador__opcion--debate, .marcador__opcion--caducada { --tono: var(--wait-ink); }
+.marcador__opcion[aria-pressed="true"] { border-color: var(--tono, var(--brand)); box-shadow: inset 0 0 0 2px var(--tono, var(--brand)); }
+.marcador__texto { display: inline-flex; align-items: center; gap: var(--s1); font-size: .875rem; font-weight: 700; white-space: nowrap; }
+.marcador__numero { font-size: 2rem; font-weight: 800; line-height: 1.1; }
+.marcador__ayuda { margin: 0; padding: var(--s2) var(--s3, var(--s2)); border-radius: var(--r-sm); color: var(--wait-ink); background: var(--wait-bg); }
+@media (min-width: 48rem) {
+  .marcador { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+}

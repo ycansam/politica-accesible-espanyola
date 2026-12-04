@@ -1,0 +1,9 @@
+.barra-votos { display: block; position: relative; width: 100%; }
+.barra-votos__pista { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--v-ausente); }
+.barra-votos--grande .barra-votos__pista { height: 16px; }
+.barra-votos__tramo { flex-basis: 0; }
+.barra-votos__tramo--apoya { background: var(--v-favor); }
+.barra-votos__tramo--abstiene { background: var(--v-abst); }
+.barra-votos__tramo--ausente { background: var(--v-ausente); }
+.barra-votos__tramo--rechaza { background: var(--v-contra); }
+.barra-votos__mayoria { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--ink); }

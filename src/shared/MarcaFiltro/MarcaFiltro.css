@@ -1,0 +1,7 @@
+/* El hueco del borde existe siempre, para que nada se mueva a los lados al marcarse. */
+.marca-filtro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); min-width: 0; padding: var(--s2); border: 2px solid transparent; border-radius: var(--r-md); }
+.marca-filtro--activo { border-color: var(--brand); background: var(--tag-ley-bg); }
+.marca-filtro__rotulo { display: inline-flex; align-items: center; gap: var(--s1); position: absolute; top: -.7rem; right: var(--s2); z-index: 1; line-height: 1.35rem; padding: 0 var(--s2); border-radius: 99px; background: var(--brand); color: var(--surface); font-size: .8125rem; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .marca-filtro { transition: border-color .2s ease, background-color .2s ease; }
+}

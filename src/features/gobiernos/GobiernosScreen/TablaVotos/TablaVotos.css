@@ -1,0 +1,23 @@
+.tabla-votos__leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin: 0 0 var(--s3); font-size: .875rem; color: var(--ink-2); }
+.tabla-votos__clave { width: .75rem; height: .75rem; border-radius: 3px; margin-left: var(--s3); }
+.tabla-votos__clave:first-child { margin-left: 0; }
+.tabla-votos { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+.tabla-votos__fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--s2); padding: var(--s3) var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.tabla-votos__fila:only-child { grid-column: 1 / -1; }
+.tabla-votos__nombre { display: flex; align-items: center; gap: var(--s2); margin: 0; font-weight: 700; }
+.tabla-votos__partido { flex: none; width: .875rem; height: .875rem; border-radius: 50%; }
+.tabla-votos__cifra { margin: 0; font-size: .875rem; color: var(--ink-2); }
+.tabla-votos__cifra strong { font-size: 1.75rem; color: var(--ink); }
+.tabla-votos__barra { grid-column: 1 / -1; display: flex; gap: 2px; height: 1rem; overflow: hidden; border-radius: 4px; }
+.tabla-votos__barra span { min-width: 3px; }
+.tabla-votos__favor { background: var(--v-favor); }
+.tabla-votos__resto { background: var(--v-ausente); }
+.tabla-votos__contra { background: var(--v-contra); }
+.tabla-votos__frase { grid-column: 1 / -1; margin: 0; font-size: .8125rem; color: var(--ink-2); }
+.tabla-votos__detalles { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); }
+.tabla-votos__detalle summary { min-height: 2rem; cursor: pointer; font-size: .875rem; color: var(--brand); }
+.tabla-votos__detalle ul { max-height: 16rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.tabla-votos__detalle button { width: 100%; border: 0; background: none; text-align: left; font-size: .875rem; text-decoration: underline; }
+@media (min-width: 48rem) {
+  .tabla-votos { grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); }
+}

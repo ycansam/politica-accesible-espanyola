@@ -1,0 +1,13 @@
+.glosario__indice { display: flex; flex-wrap: wrap; gap: var(--s2); margin-block: var(--s4); }
+.glosario__indice button { font-size: .875rem; color: var(--brand); }
+.glosario__apartado { margin-top: var(--s6); scroll-margin-top: calc(var(--alto-cabecera) + var(--s3)); }
+.glosario__apartado h2 { margin: 0 0 var(--s3); font-size: 1.25rem; }
+.glosario__lista { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+.glosario__termino { padding: var(--s3) var(--s4); border-top: 1px solid var(--line); }
+.glosario__termino:first-child { border-top: 0; }
+.glosario__termino dt { font-weight: 700; }
+.glosario__termino dd { margin: var(--s1) 0 0; color: var(--ink-2); line-height: 1.55; }
+@media (min-width: 48rem) {
+  .glosario__termino { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: var(--s4); }
+  .glosario__termino dd { margin: 0; }
+}
