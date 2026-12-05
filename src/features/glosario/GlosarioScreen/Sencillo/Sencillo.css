@@ -6,9 +6,11 @@
 .sencillo__paso span { color: var(--ink-2); font-size: .9375rem; }
 .sencillo__duda { padding: 0 var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
 .sencillo__duda + .sencillo__duda { margin-top: var(--s2); }
-.sencillo__duda summary { padding-block: var(--s3); cursor: pointer; font-weight: 600; }
-.sencillo__duda p { margin: 0 0 var(--s3); }
-.sencillo__ejemplo { padding: var(--s2) var(--s3); background: var(--bg); border-radius: var(--r-sm); }
+.sencillo__duda summary { padding-block: var(--s4); cursor: pointer; font-weight: 600; line-height: 1.4; }
+/* El aire de abajo va en la caja de dentro: así se pliega con la respuesta y la pregunta cerrada queda igual. */
+.sencillo__respuesta { display: grid; justify-items: start; gap: var(--s3); padding-bottom: var(--s4); }
+.sencillo__respuesta p { margin: 0; line-height: 1.5; }
+.sencillo__respuesta .sencillo__ejemplo { justify-self: stretch; padding: var(--s3) var(--s4); background: var(--bg); border-radius: var(--r-sm); }
 @media (min-width: 48rem) {
   .sencillo__camino { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

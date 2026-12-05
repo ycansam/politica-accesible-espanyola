@@ -21,10 +21,12 @@ export function Sencillo() {
         {PREGUNTAS.map((p) => (
           <details key={p.pregunta} className="sencillo__duda">
             <summary>{p.pregunta}</summary>
-            <p>{p.respuesta}</p>
-            {p.ejemplo && <p className="sencillo__ejemplo">Por ejemplo: {p.ejemplo}</p>}
-            {p.palabra && <p className="muted">En los textos lo verás como: {p.palabra}.</p>}
-            <PreguntarIA pregunta={`Sobre las leyes en España: ${p.pregunta} Cita la fuente oficial.`} />
+            <div className="sencillo__respuesta">
+              <p>{p.respuesta}</p>
+              {p.ejemplo && <p className="sencillo__ejemplo">Por ejemplo: {p.ejemplo}</p>}
+              {p.palabra && <p className="muted">En los textos lo verás como: {p.palabra}.</p>}
+              <PreguntarIA pregunta={`Sobre las leyes en España: ${p.pregunta} Cita la fuente oficial.`} />
+            </div>
           </details>
         ))}
       </section>
