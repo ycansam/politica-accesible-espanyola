@@ -2,3 +2,6 @@
 .comparativa__titulo { margin: 0; font-size: 1.25rem; }
 .comparativa__explica { margin: 0; color: var(--ink-2); font-size: .9375rem; }
 .comparativa__pregunta { margin: var(--s2) 0 0; font-size: 1.0625rem; }
+.comparativa__nota { margin: 0; padding: var(--s3); border-radius: var(--r-md); background: var(--bg); font-size: .875rem; line-height: 1.5; color: var(--ink-2); }
+.comparativa__autor { max-width: 24rem; }
+.comparativa__punto { flex: none; width: .75rem; height: .75rem; border-radius: 50%; }

@@ -49,3 +49,8 @@
   .linea-tiempo__flecha { display: none; }
   .linea-tiempo__gobiernos { mask-image: none; }
 }
+/* Escritorio: la barra solo se ve con el ratón encima. El hueco está siempre, para que nada salte al aparecer. */
+@media (min-width: 48rem) {
+  .linea-tiempo__gobiernos { padding-bottom: var(--s2); scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .linea-tiempo__carril:hover .linea-tiempo__gobiernos, .linea-tiempo__gobiernos:has(:focus-visible) { scrollbar-color: var(--line-strong) transparent; }
+}

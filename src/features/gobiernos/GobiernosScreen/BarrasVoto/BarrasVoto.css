@@ -5,22 +5,25 @@
 .barras__leyenda .barras__favor::before, .barras__barra .barras__favor { background: var(--v-favor); }
 .barras__leyenda .barras__resto::before, .barras__barra .barras__resto { background: var(--v-ausente); }
 .barras__leyenda .barras__contra::before, .barras__barra .barras__contra { background: var(--v-contra); }
-.barras { display: grid; gap: var(--s3); }
-.barras__fila { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
-.barras__fila--apagada { opacity: .4; }
+.barras { display: grid; }
+/* La fila se pliega de 1fr a 0fr: el resto sube deslizándose, sin saltos. El hueco va en el margen para plegarse con ella. */
+.barras__fila { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; margin-bottom: var(--s3); }
+.barras__fila:last-child { margin-bottom: 0; }
+.barras__fila--oculta { grid-template-rows: 0fr; margin-bottom: 0; opacity: 0; visibility: hidden; }
+.barras__contenido { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); min-height: 0; overflow: clip; }
 .barras__nombre { font-weight: 600; }
 .barras__nombre small { font-weight: 400; color: var(--ink-2); }
 .barras__barra { display: flex; gap: 2px; height: .875rem; overflow: hidden; border-radius: 4px; }
 .barras__barra > span { min-width: 3px; flex-basis: 0; }
 .barras__cifras { display: flex; justify-content: space-between; font-size: .8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 @media (min-width: 48rem) {
-  .barras__fila { grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--s3); align-items: center; }
+  .barras__contenido { grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--s3); align-items: center; }
   .barras__nombre { grid-row: span 2; line-height: 1.3; }
   .barras__nombre small { display: block; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .barras__barra > span { transition: flex-grow .35s ease; }
-  .barras__fila { transition: opacity .25s ease; }
+  .barras__fila { transition: grid-template-rows .35s ease, margin .35s ease, opacity .25s ease, visibility .35s; }
 }
 /* Se leen como texto; el subrayado de puntos dice que se pueden pulsar. */
 .barras__cifras button { min-height: 0; padding: 2px 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
@@ -29,3 +32,6 @@
 @media (max-width: 47.99rem) {
   .barras__cifras button { min-height: 2.25rem; }
 }
+/* Una sola medida: barra desde la izquierda sobre un carril que representa el total. */
+.barras__barra--sola { background: var(--bg); }
+.barras__barra--sola > span { flex: none; min-width: 0; border-radius: 0 4px 4px 0; }

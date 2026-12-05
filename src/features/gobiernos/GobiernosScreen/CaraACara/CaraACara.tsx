@@ -26,7 +26,7 @@ export function CaraACara({ rival, gobernante, deLosDemas, alosDemas }: Props) {
   const gobierno = deLosDemas.find((f) => f.nombre === gobernante);
   return (
     <section className="comparativa" aria-labelledby="cara-titulo">
-      <h2 id="cara-titulo" className="comparativa__titulo">{rival}, cara a cara</h2>
+      <h2 id="cara-titulo" className="comparativa__titulo">{rival}, cara a cara con el Gobierno</h2>
       {gobierno && (
         <p className="comparativa__explica">
           El Gobierno ({gobernante}) votó <strong>en contra de {gobierno.contra.length}</strong> y <strong>a favor de {gobierno.favor.length}</strong> de las {gobierno.total} que presentó {rival}.
