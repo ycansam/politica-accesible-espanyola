@@ -31,7 +31,7 @@ export function AsuntoDialogo({ asunto, onClose }: { asunto: Asunto; onClose: ()
     <Dialogo etiquetas={etiquetas} titulo={asunto.titulo} tono={ESTADOS[asunto.estado].tono} onClose={onClose}
       acciones={<>
         <Compartir ruta={rutaDeFicha("ley", codigoDe(asunto), estadoActual().desde ?? rutaActual().split("/")[0])} />
-        <PreguntarIA pregunta={`¿Qué cambia con esto? «${asunto.oficial}» (España).${asunto.boeUrl ? ` Texto oficial: ${asunto.boeUrl}` : " No consta publicado en el BOE."} Votada el ${fechaLarga(asunto.decisiva.fecha)}.`} />
+        <PreguntarIA politica pregunta={`¿Qué cambia con esto? «${asunto.oficial}» (España).${asunto.boeUrl ? ` Texto oficial: ${asunto.boeUrl}` : " No consta publicado en el BOE."} Votada el ${fechaLarga(asunto.decisiva.fecha)}.`} />
       </>}>
       <p>{asunto.explicacion}</p>
       <ComoMeAfecta id={asunto.id} />

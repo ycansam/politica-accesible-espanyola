@@ -1,4 +1,4 @@
-import { mkdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { partirVotos } from "./publicar/votos.ts";
 import type { Meta } from "../src/shared/types.ts";
@@ -23,6 +23,9 @@ async function save(name: string, data: unknown): Promise<void> {
 
 const today = new Date().toISOString().slice(0, 10);
 const norms = await completarNormas(await fetchNorms(), join(root, "data", "boe-sumarios.json"), today);
+// Títulos sencillos revisados (id del BOE → título); las normas nuevas no tienen y usan el oficial recortado.
+const sencillos = JSON.parse(await readFile(join(root, "data", "titulos-normas.json"), "utf8").catch(() => "{}")) as Record<string, string>;
+for (const n of norms) if (sencillos[n.id]) n.sencillo = sencillos[n.id];
 const votes = linkVotes(
   completar(await readVotes(join(root, "data", "congreso")), await readEscrutinio(join(root, "data", "escrutinio"))),
   norms,

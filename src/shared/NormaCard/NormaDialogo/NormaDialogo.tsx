@@ -7,7 +7,7 @@ import { useDataset } from "../../data/useDataset.ts";
 import { gobiernoDe } from "../../gobiernos.ts";
 import { Icono } from "../../Icono/Icono.tsx";
 import { fechaLarga } from "../../services/format.ts";
-import { TIPOS, tituloSencillo } from "../../services/lenguaje.ts";
+import { TIPOS, tituloDeNorma } from "../../services/lenguaje.ts";
 import type { Norma } from "../../types.ts";
 import { VotoDetalle } from "../../VotoDetalle/VotoDetalle.tsx";
 import { Expediente } from "../../AsuntoCard/AsuntoDialogo/Expediente/Expediente.tsx";
@@ -28,10 +28,10 @@ export function NormaDialogo({ norma, onClose }: { norma: Norma; onClose: () => 
     </>
   );
   return (
-    <Dialogo etiquetas={etiquetas} titulo={tituloSencillo(norma.titulo)} onClose={onClose}
+    <Dialogo etiquetas={etiquetas} titulo={tituloDeNorma(norma)} onClose={onClose}
       acciones={<>
         <Compartir ruta={rutaDeFicha("norma", norma.id, estadoActual().desde ?? rutaActual().split("/")[0])} />
-        <PreguntarIA pregunta={`¿Qué cambia con esto? «${norma.titulo}» (España). Texto oficial: ${norma.url}`} />
+        <PreguntarIA politica pregunta={`¿Qué cambia con esto? «${norma.titulo}» (España). Texto oficial: ${norma.url}`} />
       </>}>
       <p>{tipo.nombre}: {tipo.explicacion}</p>
       <p>Publicada el {fechaLarga(norma.publicacion)}{norma.vigencia && ` · Se aplica desde el ${fechaLarga(norma.vigencia)}`}</p>

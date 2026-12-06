@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { afectaA } from "../../../shared/AsuntoCard/AsuntoDialogo/ComoMeAfecta/perfiles.ts";
+import { afectaA, explicacionDe } from "../../../shared/AsuntoCard/AsuntoDialogo/ComoMeAfecta/perfiles.ts";
 import { useExplicaciones } from "../../../shared/AsuntoCard/AsuntoDialogo/ComoMeAfecta/useExplicacion.ts";
 import { useDataset } from "../../../shared/data/useDataset.ts";
 import { desdeMandato, gobiernoDe, mandatoDe, mandatosCon, GOBIERNOS, MANDATOS } from "../../../shared/gobiernos.ts";
@@ -29,7 +29,7 @@ export function useCongreso() {
   // Con algún filtro puesto, todo se refiere al gobierno que se estaba viendo al ponerlo.
   const gobierno = GOBIERNOS.find((g) => g.id === fijado) ?? gobiernoDe(fechaVista || asuntos[0]?.fecha || meta.actualizado);
   const base = useMemo(() => asuntos.filter((a) =>
-    (!tema || a.tema === tema) && (!perfiles.length || afectaA(explicaciones?.[a.id], perfiles)) && votoDePartido(a, partido, sentido) && (clase === "todo" || a.clase === clase) && plano(`${a.titulo} ${a.oficial}`).includes(busqueda)),
+    (!tema || a.tema === tema) && (!perfiles.length || afectaA(explicacionDe(explicaciones, a.id), perfiles, `${a.titulo} ${a.oficial}`)) && votoDePartido(a, partido, sentido) && (clase === "todo" || a.clase === clase) && plano(`${a.titulo} ${a.oficial}`).includes(busqueda)),
     [asuntos, tema, clase, busqueda, partido, sentido, perfiles, explicaciones]);
   const filtrados = useMemo(() => base.filter((a) => coincide(estado, a.estado) && (!fijado || gobiernoDeAsunto(a) === fijado)), [base, estado, fijado]);
   const pager = useInfiniteList(filtrados, `${estado}|${tema}|${clase}|${busqueda}|${partido}|${sentido}|${perfiles.join()}|${fijado}`, 30, mes);

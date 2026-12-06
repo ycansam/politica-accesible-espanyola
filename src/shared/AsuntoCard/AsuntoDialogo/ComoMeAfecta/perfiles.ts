@@ -27,15 +27,24 @@ export const OPCIONES: readonly Opcion[] = [
   { id: "familia", opcion: "Tengo familia a cargo", base: "familia" },
   { id: "alquiler", opcion: "Vivo de alquiler", palabras: /\balquiler|\barrendat|\binquilin|\bdesahuci|\blanzamientos?\b/i },
   { id: "propietario", opcion: "Tengo o compro vivienda", palabras: /\bhipotec|\bpropietari|\bcompra de vivienda|\bvivienda habitual/i },
-  { id: "discapacidad", opcion: "Discapacidad o dependencia", palabras: /\bdiscapacidad|\bdependencia\b|\bpersonas dependientes/i },
+  { id: "discapacidad", opcion: "Discapacidad o dependencia", palabras: /\bdiscapacidad|(?<!la )\bdependencia\b(?! de (?:los |las )?(?:combustibles|energ|gas|terceros|importaci))|\bpersonas dependientes/i },
   { id: "campo", opcion: "Agricultor, ganadero o pescador", palabras: /\bagricult|\bganader|\bagrari|\bpesquer|\bpescador/i },
   { id: "consumidor", opcion: "Consumidor (compras, bancos, suministros)", palabras: /\bconsumidor|\belectricidad|\bluz y gas|\bbono social|\bpréstamos? al consumo/i },
-  { id: "conductor", opcion: "Conductor o transportista", palabras: /\bconductor|\bcarburante|\bgasolina|\bgasóleo|\btransportista|\bpermiso de conducir/i },
+  { id: "conductor", opcion: "Conductor o transportista", palabras: /\bconductor|\bcarburante|\bgasolinas?\b(?! para abastecer)|\bgasóleo|\btransportista|\bpermiso de conducir/i },
 ];
 
-/** ¿Toca esta ley a alguno de los perfiles elegidos? Las que solo tienen el nombre oficial no cuentan. */
-export function afectaA(explicacion: Explicada | undefined, elegidos: readonly string[]): boolean {
-  if (!explicacion || explicacion.soloTitulo) return false;
-  const todo = [explicacion.que, ...explicacion.afecta.map((a) => a.texto)].join(" ");
-  return OPCIONES.some((o) => elegidos.includes(o.id) && (explicacion.afecta.some((a) => a.perfil === o.base) || !!o.palabras?.test(todo)));
+/**
+ * ¿Toca esta ley a alguno de los perfiles elegidos?
+ * Con explicación mira lo que dice; sin ella (solo nombre oficial o aún sin explicar) busca las palabras de cada
+ * perfil en el título y el nombre oficial, para que no falten leyes. Los perfiles de la ficha (`base`) no se adivinan.
+ */
+export function afectaA(explicacion: Explicada | undefined, elegidos: readonly string[], nombre = ""): boolean {
+  const util = !!explicacion && !explicacion.soloTitulo;
+  const todo = util ? [explicacion.que, ...explicacion.afecta.map((a) => a.texto)].join(" ") : nombre;
+  return OPCIONES.some((o) => elegidos.includes(o.id) && ((util && explicacion.afecta.some((a) => a.perfil === o.base)) || !!o.palabras?.test(todo)));
+}
+
+/** La explicación de un asunto; los separados por disolución (`id · fecha`) usan la de su ley. */
+export function explicacionDe<T>(explicaciones: Record<string, T> | null | undefined, id: string): T | undefined {
+  return explicaciones?.[id] ?? explicaciones?.[id.split(" · ")[0]!];
 }

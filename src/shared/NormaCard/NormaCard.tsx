@@ -3,14 +3,14 @@ import { etiquetaDe } from "../Etiqueta/etiquetaDe.ts";
 import { Etiqueta } from "../Etiqueta/Etiqueta.tsx";
 import { tonoDeRango } from "../Etiqueta/tipos.ts";
 import { fechaCorta } from "../services/format.ts";
-import { TIPOS, tituloSencillo } from "../services/lenguaje.ts";
+import { TIPOS, tituloDeNorma } from "../services/lenguaje.ts";
 import type { Norma } from "../types.ts";
 import { abrirFicha } from "../navegacion/navegacion.ts";
 import "./NormaCard.css";
 
 export function NormaCard({ norma }: { norma: Norma }) {
   const asunto = useDataset().asuntosPorNorma.get(norma.id)?.[0];
-  const titulo = tituloSencillo(norma.titulo);
+  const titulo = tituloDeNorma(norma);
   return (
     <>
       <button className="norma-card" aria-haspopup="dialog" onClick={() => abrirFicha("norma", norma.id)}>

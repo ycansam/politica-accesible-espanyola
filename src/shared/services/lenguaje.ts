@@ -1,4 +1,4 @@
-import type { Rango } from "../types.ts";
+import type { Norma, Rango } from "../types.ts";
 
 /** Traducción de la jerga legal a palabras de calle. */
 export const TIPOS: Record<Rango, { nombre: string; explicacion: string }> = {
@@ -19,3 +19,6 @@ export function tituloSencillo(oficial: string): string {
 }
 
 export const ORDEN_RANGO: Rango[] = ["Constitución", "Ley Orgánica", "Ley", "Real Decreto-ley", "Real Decreto Legislativo", "Real Decreto"];
+
+/** El título que se enseña de una norma: el revisado, o el oficial recortado. */
+export const tituloDeNorma = (n: Pick<Norma, "titulo" | "sencillo">): string => n.sencillo ?? tituloSencillo(n.titulo);

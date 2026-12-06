@@ -4,6 +4,8 @@ export interface Norma {
   id: string;
   rango: Rango;
   titulo: string;
+  /** Título en palabras de calle, revisado contra el nombre oficial. Si falta, se recorta el oficial. */
+  sencillo?: string;
   numero: string;
   /** Fechas ISO AAAA-MM-DD. */
   disposicion: string;

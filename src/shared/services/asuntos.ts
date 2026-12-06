@@ -107,7 +107,7 @@ function autorDe(nombre: string): string {
   return /^(Real Decreto|Proyecto)/i.test(nombre) ? "La presentó el Gobierno" : SIN_AUTOR;
 }
 
-function clave(nombre: string): string {
+export function clave(nombre: string): string {
   const decreto = /^Real Decreto/i.test(nombre) ? nombre.match(RDL)?.[1] : undefined;
   return decreto ? `rdl ${decreto}` : sencillo(nombre).toLowerCase().replace(/\W+/g, " ").slice(0, 140);
 }

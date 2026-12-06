@@ -1,10 +1,10 @@
 import { useId, useRef } from "react";
 import { Icono } from "../Icono/Icono.tsx";
-import { ESTILO } from "./estilo.ts";
+import { ESTILO, ESTILO_LEY } from "./estilo.ts";
 import "./PreguntarIA.css";
 
-/** Abre ChatGPT con la pregunta escrita, tras avisar. Solo lleva textos públicos: nunca nada elegido por quien visita. */
-export function PreguntarIA({ pregunta }: { pregunta: string }) {
+/** Abre ChatGPT con la pregunta escrita, tras avisar. `politica`: pide también el aviso de «trampa» y los intereses políticos (leyes y normas). Solo lleva textos públicos: nunca nada elegido por quien visita. */
+export function PreguntarIA({ pregunta, politica = false }: { pregunta: string; politica?: boolean }) {
   const aviso = useRef<HTMLDialogElement>(null);
   const titulo = useId();
   const cerrar = () => aviso.current?.close();
@@ -23,7 +23,7 @@ export function PreguntarIA({ pregunta }: { pregunta: string }) {
           <button onClick={cerrar}>Cancelar</button>
           <a className="preguntar-ia__continuar" href={`https://chatgpt.com/?q=${encodeURIComponent(`${pregunta}
 
-${ESTILO}`)}`} target="_blank" rel="noopener noreferrer" onClick={cerrar}>Entendido, abrir ChatGPT</a>
+${politica ? ESTILO_LEY : ESTILO}`)}`} target="_blank" rel="noopener noreferrer" onClick={cerrar}>Entendido, abrir ChatGPT</a>
         </div>
       </dialog>
     </div>

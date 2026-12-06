@@ -27,7 +27,7 @@ export function useLeyes() {
   const busqueda = plano(texto);
   const base = useMemo(() => normas.filter((n) =>
     (!tema || temaDe(n.titulo) === tema) &&
-    plano(n.titulo).includes(busqueda)), [normas, tema, busqueda]);
+    plano(`${n.sencillo ?? ""} ${n.titulo}`).includes(busqueda)), [normas, tema, busqueda]);
   const filtradas = useMemo(() => base.filter((n) => incluye(filtro, n)).sort((a, b) =>
     gobiernoDe(b.disposicion).desde.localeCompare(gobiernoDe(a.disposicion).desde) || b.publicacion.localeCompare(a.publicacion)), [base, filtro]);
   const pager = useInfiniteList(filtradas, `${filtro}|${tema}|${busqueda}`, 30, clave);

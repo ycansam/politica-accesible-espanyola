@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { afectaA } from "../../../shared/AsuntoCard/AsuntoDialogo/ComoMeAfecta/perfiles.ts";
+import { afectaA, explicacionDe } from "../../../shared/AsuntoCard/AsuntoDialogo/ComoMeAfecta/perfiles.ts";
 import { useExplicaciones } from "../../../shared/AsuntoCard/AsuntoDialogo/ComoMeAfecta/useExplicacion.ts";
 import { useDataset } from "../../../shared/data/useDataset.ts";
 import { gobiernoDe, GOBIERNOS, mandatoDe, MANDATOS } from "../../../shared/gobiernos.ts";
@@ -18,7 +18,7 @@ export function useGobiernos() {
   const gobierno = conDatos.find((g) => g.id === id)!;
   const partido = nombreDePartido(gobierno.partido);
   const enPeriodo = (a: (typeof asuntos)[number]) => gobiernoDe(a.fecha).id === id && (!elegidas.length || elegidas.includes(mandatoDe(a.fecha).id));
-  const delPeriodo = asuntos.filter((a) => enPeriodo(a) && (!perfiles.length || afectaA(explicaciones?.[a.id], perfiles)));
+  const delPeriodo = asuntos.filter((a) => enPeriodo(a) && (!perfiles.length || afectaA(explicacionDe(explicaciones, a.id), perfiles, `${a.titulo} ${a.oficial}`)));
 
   const resumen = resumir(delPeriodo, partido);
   // Los partidos salen de las legislaturas elegidas para que el selector no cambie al filtrar.
