@@ -31,7 +31,7 @@ const punto = (nombre: string) => (
   <span className="comparativa__punto" aria-hidden="true" style={{ background: nombre ? colorDePartido(nombre) : "var(--line-strong)" }} />
 );
 
-export function Comparativa({ asuntos, gobernante, resaltado }: { asuntos: Asunto[]; gobernante: string; resaltado: string }) {
+export function Comparativa({ asuntos, gobernante, resaltado, ausentes }: { asuntos: Asunto[]; gobernante: string; resaltado: string; ausentes: { nombre: string; motivo: string }[] }) {
   const [pregunta, setPregunta] = useState<Pregunta>("gobierno");
   const recibido = pregunta === "recibido";
   const actual = PREGUNTAS.find((p) => p.id === pregunta)!;
@@ -59,7 +59,7 @@ export function Comparativa({ asuntos, gobernante, resaltado }: { asuntos: Asunt
         </div>
       )}
       {nota && <p className="comparativa__nota">{nota}</p>}
-      <BarrasVoto lados={pregunta === "caidoTodo" ? ["quería aprobarlo", "quería tumbarlo"] : undefined} barras={barras} resaltado={resaltado === TODOS ? undefined : resaltado} medida={tumbado ? (b) => `En contra de ${b.contra} de ${b.total}` : undefined}
+      <BarrasVoto lados={pregunta === "caidoTodo" ? ["quería aprobarlo", "quería tumbarlo"] : undefined} barras={barras} resaltado={resaltado === TODOS ? undefined : resaltado} ausentes={porAutor || recibido ? undefined : ausentes} medida={tumbado ? (b) => `En contra de ${b.contra} de ${b.total}` : undefined}
         unidad={recibido ? "votos de otros partidos" : "votaciones"}
         titulo={(b, sentido) => (pregunta === "caido" ? `Tumbadas al Gobierno con el voto en contra de ${b.nombre}` : pregunta === "caidoTodo" ? `Rechazado a ${autor?.nombre}: ${b.nombre} ${sentido}` : recibido ? `Lo que presentó ${b.nombre}: con algún voto ${sentido}` : `${b.nombre}: votó ${sentido}`)} />
     </section>

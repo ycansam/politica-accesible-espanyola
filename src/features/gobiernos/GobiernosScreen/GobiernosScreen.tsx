@@ -25,13 +25,18 @@ export function GobiernosScreen() {
         <span>{s.periodo}</span>
         {s.elegidas.length > 0 && <button type="button" onClick={s.verTodas}>Ver todas</button>}
       </p>
+      {s.ausentes.length > 0 && (
+        <p className="gobiernos__ausentes">
+          Sin votos sobre propuestas del Gobierno en {s.elegidas.length > 1 ? "esas legislaturas" : "esta legislatura"}: {s.ausentes.map((x) => x.nombre).join(", ")}. Salen al final de las barras con el motivo. Eligiendo todas, sí aparecen con sus votos.
+        </p>
+      )}
       <details className="gobiernos__nota">
         <summary>Cómo se cuenta</summary>
         <p>Cada ley cuenta una vez, con la votación sobre la ley entera. A veces es solo la primera (si se estudia o no), no la definitiva. Las que no tienen el voto de cada partido no entran en las comparaciones, ni las que no indican quién las presentó.</p>
         <p>«El partido del Gobierno» es el del presidente: no incluye a sus socios. A quién afecta cada ley lo ha clasificado una inteligencia artificial y puede fallar; Un voto en contra no explica el motivo.</p>
       </details>
       <Bloque resumen={s.resumen} partido={s.partido} rival={s.rival} deLosDemas={s.deLosDemas} alosDemas={s.alosDemas}>
-        <Comparativa asuntos={s.delPeriodo} gobernante={s.partido} resaltado={s.rival} />
+        <Comparativa asuntos={s.delPeriodo} gobernante={s.partido} resaltado={s.rival} ausentes={s.ausentes} />
       </Bloque>
     </Pantalla>
   );

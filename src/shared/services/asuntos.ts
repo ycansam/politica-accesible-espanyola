@@ -1,6 +1,6 @@
 import type { Votacion } from "../types.ts";
 import sencillos from "./titulos.json" with { type: "json" };
-import { decayo } from "./legislaturas.ts";
+import { decayo, disueltoEntre } from "./legislaturas.ts";
 import { esVotoDeCambiosDelSenado } from "./posturas.ts";
 import { temaDe } from "./temas.ts";
 
@@ -125,7 +125,14 @@ export function construirAsuntos(votaciones: Votacion[]): Asunto[] {
     const redactado = TITULOS[clave(nombre)];
     // Dos nombres con el mismo título redactado son la misma ley (cambió de nombre al tramitarse).
     const id = redactado ?? clave(nombre);
-    const previo = asuntos.get(id);
+    let previo = asuntos.get(id);
+    // Una propuesta sin terminar decae al disolverse las Cortes: si vuelve a votarse después, es otra iniciativa.
+    // La anterior se queda con su fecha y su voto por partido, en el periodo en que se votó.
+    if (previo?.estado === "debate" && disueltoEntre(previo.fecha, v.fecha)) {
+      asuntos.set(`${id} · ${previo.fecha}`, { ...previo, id: `${id} · ${previo.fecha}` });
+      asuntos.delete(id);
+      previo = undefined;
+    }
     const recortado = sencillo(nombre);
     // Tras el Senado solo se votan retoques: las cifras de la ley son las de su votación final anterior.
     const delSenado = esVotoDeCambiosDelSenado(v.titulo);

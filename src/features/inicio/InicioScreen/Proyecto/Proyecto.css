@@ -1,21 +1,27 @@
 .proyecto { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); text-align: center; }
-.proyecto__titulo { margin: var(--s4) 0 0; font-size: 1.75rem; }
+/* La definición y las cifras, en una tarjeta de marca; las tres razones, debajo. */
+.proyecto__portada { display: grid; justify-items: center; gap: var(--s4); padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.proyecto__titulo { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+.proyecto__que { max-width: 42rem; margin: 0; font-size: 1.0625rem; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
 .proyecto ul { display: grid; gap: var(--s4); margin: 0; padding: 0; list-style: none; }
-.proyecto__cifras { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-.proyecto__cifras li { display: grid; }
-.proyecto__cifras strong { font-size: 2.5rem; line-height: 1.1; color: var(--brand); }
+.proyecto__cifras { justify-self: stretch; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-top: var(--s4) !important; border-top: 1px solid var(--line); color: var(--ink-2); }
+.proyecto__cifras li { display: grid; align-content: start; line-height: 1.35; }
+.proyecto__cifras strong { color: var(--brand); font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .proyecto__pasos { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); text-align: left; }
-.proyecto__pasos li { padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
-.proyecto__pasos h3 { margin: 0 0 var(--s2); font-size: 1.125rem; }
-.proyecto__pasos p { margin: 0; line-height: 1.5; color: var(--ink-2); }
+.proyecto__pasos li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: var(--s2) var(--s3); padding: var(--s4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.proyecto__icono { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--tag-ley-bg); color: var(--brand); }
+.proyecto__pasos h3 { margin: 0; font-size: 1.0625rem; }
+.proyecto__pasos p { grid-column: 1 / -1; margin: 0; line-height: 1.5; color: var(--ink-2); }
+.proyecto__derechos { margin: 0; font-size: .8125rem; color: var(--ink-2); }
 .proyecto__mas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s5); margin: 0; }
 @media (max-width: 47.99rem) {
   .proyecto__codigo { display: none; }
 }
 @media (max-width: 47.99rem) {
-  .proyecto__titulo { margin-top: 0; font-size: 1.375rem; }
-  .proyecto__cifras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .proyecto ul { gap: var(--s3); }
-  .proyecto__cifras li { align-content: start; font-size: .8125rem; line-height: 1.3; }
-  .proyecto__cifras strong { font-size: 1.75rem; }
+  .proyecto__portada { gap: var(--s3); padding: var(--s4); }
+  .proyecto__titulo { font-size: 1.375rem; }
+  .proyecto__que { font-size: 1rem; }
+  .proyecto ul { gap: var(--s2); }
+  .proyecto__cifras li { font-size: .8125rem; }
+  .proyecto__cifras strong { font-size: 1.5rem; }
 }

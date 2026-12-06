@@ -41,6 +41,14 @@ test("lo que estaba pendiente al disolverse las Cortes queda sin terminar", () =
   assert.equal(construirAsuntos([voto(titulo, proposicion, true, "2027-03-01")])[0]!.estado, "debate");
 });
 
+test("una propuesta que decayó y se vuelve a votar tras unas elecciones son dos asuntos, cada uno en su fecha", () => {
+  const titulo = "Toma en consideración de Proposiciones de Ley.";
+  const proposicion = "Proposición de Ley del Grupo Parlamentario Socialista, para mejorar la sanidad.";
+  const lista = construirAsuntos([voto(titulo, proposicion, true, "2026-09-01"), voto(titulo, proposicion, true, "2027-03-01")]);
+  assert.deepEqual(lista.map((x) => [x.fecha, x.estado]), [["2027-03-01", "debate"], ["2026-09-01", "caducada"]]);
+  assert.notEqual(lista[0]!.id, lista[1]!.id);
+});
+
 test("tras el Senado se enseñan las cifras de la votación final; si no la hay, ninguna", () => {
   const nombre = "Proyecto de Ley de movilidad.";
   const grupos = [{ grupo: "GS", escanos: 1, si: 1, no: 0, abstencion: 0, noVota: 0 }];

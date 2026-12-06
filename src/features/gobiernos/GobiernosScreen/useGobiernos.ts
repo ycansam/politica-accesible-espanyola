@@ -3,7 +3,7 @@ import { afectaA } from "../../../shared/AsuntoCard/AsuntoDialogo/ComoMeAfecta/p
 import { useExplicaciones } from "../../../shared/AsuntoCard/AsuntoDialogo/ComoMeAfecta/useExplicacion.ts";
 import { useDataset } from "../../../shared/data/useDataset.ts";
 import { gobiernoDe, GOBIERNOS, mandatoDe, MANDATOS } from "../../../shared/gobiernos.ts";
-import { anteElGobierno, anteUnPartido, delGobernante, nombreDePartido } from "../services/recuento.ts";
+import { anteElGobierno, anteUnPartido, delGobernante, nombreDePartido, presentes } from "../services/recuento.ts";
 import { aniosDe, etapas, type Etapa } from "../services/legislaturas.ts";
 import { resumir, TODOS } from "../services/resumen.ts";
 
@@ -24,6 +24,13 @@ export function useGobiernos() {
   // Los partidos salen de las legislaturas elegidas para que el selector no cambie al filtrar.
   const rivales = anteElGobierno(asuntos.filter(enPeriodo), partido).map((f) => f.nombre).sort((a, b) => a.localeCompare(b));
   const rival = rivales.includes(elegido) ? elegido : TODOS;
+  // Partidos del gobierno que no salen en las legislaturas elegidas (p. ej. Vox antes de entrar al Congreso).
+  const nombresEn = (lista: typeof asuntos) => new Set(lista.flatMap(presentes).filter((n) => n !== partido && n !== "Sin grupo"));
+  const votaronAlgo = nombresEn(asuntos.filter(enPeriodo));
+  const ausentes = elegidas.length
+    ? [...nombresEn(asuntos.filter((a) => gobiernoDe(a.fecha).id === id))].filter((n) => !rivales.includes(n)).sort((a, b) => a.localeCompare(b))
+      .map((nombre) => ({ nombre, motivo: votaronAlgo.has(nombre) ? "Votó otras leyes, pero ninguna propuesta del Gobierno en estas fechas." : "No participó en estas fechas: sin votaciones con su voto." }))
+    : [];
 
   // Al cambiar de gobierno o de legislatura, los filtros vuelven a como estaban al entrar.
   const cambiarPeriodo = (periodo: { id: string; elegidas: string[] }) => {
@@ -33,7 +40,7 @@ export function useGobiernos() {
   };
 
   return {
-    rival, rivales: [TODOS, ...rivales], setRival,
+    rival, rivales: [TODOS, ...rivales], ausentes, setRival,
     gobierno, partido, id, elegidas,
     setId: (nuevo: string) => cambiarPeriodo({ id: nuevo, elegidas: [] }),
     // Cada legislatura se marca y desmarca; sin ninguna marcada se ven todas.

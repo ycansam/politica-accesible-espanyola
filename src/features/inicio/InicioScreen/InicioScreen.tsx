@@ -27,6 +27,7 @@ export function InicioScreen() {
         <Enlace className="inicio__accion" ruta="congreso">Ver las votaciones</Enlace>
       </header>
       <Proyecto />
+      <QuePuedesVer />
       <section className="inicio__explorar" aria-labelledby="inicio-explorar">
         <h2 id="inicio-explorar">¿Qué quieres consultar?</h2>
         <p>Elige una sección para empezar.</p>
@@ -43,7 +44,6 @@ export function InicioScreen() {
         ))}
         </ul>
       </section>
-      <QuePuedesVer />
       <div className="inicio__novedades">
         <Resumen titulo="Lo último aprobado" asuntos={ultimas} />
         <Resumen titulo="Pendiente de decidir" asuntos={pendientes} />

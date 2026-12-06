@@ -16,6 +16,10 @@ export const APARTADOS: { titulo: string; parrafos: string[] }[] = [
     "Fuente de los datos: Agencia Estatal Boletín Oficial del Estado (https://www.boe.es), Congreso de los Diputados (https://www.congreso.es) y el proyecto escrutinio (licencia MIT).",
     "Los títulos sencillos y los resúmenes generados con inteligencia artificial no son texto oficial, no lo sustituyen ni cuentan con el aval de las fuentes.",
   ] },
+  { titulo: "Derechos de autor", parrafos: [
+    "© 2026 PoliticAAAE. Todos los derechos reservados sobre el código, el diseño y los textos propios de esta web. No se permite copiarlos ni reutilizarlos sin autorización previa y por escrito, salvo en los casos que permita la ley.",
+    "Los datos oficiales y el material de terceros no son nuestros y se rigen por sus propias condiciones.",
+  ] },
   { titulo: "Preguntar a ChatGPT", parrafos: [
     "El botón «Preguntar a ChatGPT» abre un servicio externo de OpenAI en otra pestaña, con una pregunta ya escrita sobre la ley o la duda. Solo se envía si lo pulsas y se rige por las condiciones y la privacidad de OpenAI. Sus respuestas no son nuestras y pueden contener errores.",
   ] },

@@ -4,4 +4,11 @@
 .comparativa__pregunta { margin: var(--s2) 0 0; font-size: 1.0625rem; }
 .comparativa__nota { margin: 0; padding: var(--s3); border-radius: var(--r-md); background: var(--bg); font-size: .875rem; line-height: 1.5; color: var(--ink-2); }
 .comparativa__autor { max-width: 24rem; }
+.comparativa__totales { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--s3); margin: 0; }
+.comparativa__totales > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s1); padding: var(--s3) var(--s4); border: 1px solid var(--line); border-left: 4px solid var(--color); border-radius: var(--r-md); }
+.comparativa__totales dt { font-size: .875rem; line-height: 1.35; color: var(--ink-2); }
+.comparativa__totales dd { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.comparativa__total--contra { --color: var(--v-contra); }
+.comparativa__total--favor { --color: var(--v-favor); }
+.comparativa__total--resto { --color: var(--v-abst); }
 .comparativa__punto { flex: none; width: .75rem; height: .75rem; border-radius: 50%; }

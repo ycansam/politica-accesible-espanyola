@@ -1,7 +1,9 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { mandatoDe, type Gobierno, type Mandato } from "../gobiernos.ts";
 import { agrupar } from "../services/agrupar.ts";
+import { mesAnio, mesLargo } from "./mesAnio.ts";
 import { avance } from "./avance.ts";
+import { huecos, textoHueco } from "./huecos.ts";
 import { useBarraAlDeslizar } from "./useBarraAlDeslizar.ts";
 import { Globo } from "./Globo/Globo.tsx";
 import { useHayMas } from "./useHayMas.ts";
@@ -23,7 +25,16 @@ interface Props {
 const anteriores = (g: Gobierno) => g.partido === "—";
 /** Siempre de lo más reciente a lo más antiguo, como la línea. */
 const anios = (m: Mandato) =>
-  anteriores(m.gobierno) ? "Antes de 1976" : `${m.hasta?.slice(0, 4) ?? "Hoy"} – ${m.desde.slice(0, 4)}`;
+  anteriores(m.gobierno) ? "Antes de 1976" : `${m.hasta ? mesAnio(m.hasta) : "Hoy"} – ${mesAnio(m.desde)}`;
+/** Para lectores de pantalla: "2023.11" suena mal, el mes con letra no. */
+const dicho = (m: Mandato) =>
+  anteriores(m.gobierno) ? "Antes de 1976" : `De ${mesLargo(m.desde)} a ${m.hasta ? mesLargo(m.hasta) : "hoy"}`;
+
+/** Cómo llegó el gobierno y, si las hubo, cuándo estuvieron las Cortes disueltas. */
+const descripcion = (m: Mandato, hoy: string) => {
+  const sin = huecos(m, hoy);
+  return sin.length ? `${m.motivo} Con las Cortes disueltas por elecciones: ${sin.map((h) => textoHueco(h, hoy)).join(" y ")}.` : m.motivo;
+};
 
 export function LineaTiempo({ mandatos, onSaltar, onFecha }: Props) {
   const linea = useRef<HTMLElement>(null);
@@ -47,7 +58,7 @@ export function LineaTiempo({ mandatos, onSaltar, onFecha }: Props) {
           {agrupar(mandatos, (m) => m.gobierno.id).map(({ clave, items }) => {
             const g = items[0]!.gobierno;
             return (
-              <li key={clave} style={{ "--partido": g.color, flexGrow: items.length, flexBasis: `${items.length * 6.5}rem` } as CSSProperties}>
+              <li key={clave} style={{ "--partido": g.color, flexGrow: items.length, flexBasis: `${items.length * 9}rem` } as CSSProperties}>
                 <p className="linea-tiempo__nombre">
                   {anteriores(g) ? "Dictadura y Transición" : g.presidente.split(" ").at(-1)}
                   {!anteriores(g) && <small>{g.partido}</small>}
@@ -59,9 +70,10 @@ export function LineaTiempo({ mandatos, onSaltar, onFecha }: Props) {
                         aria-current={m.id === actual ? "true" : undefined}
                         style={{ "--lleno": `${Math.min(1, Math.max(0, lleno - mandatos.indexOf(m))) * 100}%` } as CSSProperties}
                         onClick={() => { globo.ocultar(); onSaltar(m.id === mandatos[0]!.id ? "" : m.id); }}
-                        aria-label={`${anios(m)}. ${m.motivo}`}
-                        {...globo.disparadores(m.motivo)}
+                        aria-label={`${dicho(m)}. ${descripcion(m, hoy)}`}
+                        {...globo.disparadores(descripcion(m, hoy))}
                       >
+                        {huecos(m, hoy).map((h) => <i key={h.desde} className="linea-tiempo__hueco" style={{ left: `${h.izquierda * 100}%`, width: `${h.ancho * 100}%` }} aria-hidden="true" />)}
                         <span>{anios(m)}</span>
                       </button>
                     </li>

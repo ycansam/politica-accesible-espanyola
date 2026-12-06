@@ -19,10 +19,12 @@ interface Props {
   lados?: [string, string];
   /** Una sola medida (la parte `contra`), con su frase. Sin leyenda ni los otros tramos. */
   medida?: (barra: Barra) => string;
+  /** Partidos sin votos sobre propuestas del Gobierno en estas fechas: salen al final, con el motivo. */
+  ausentes?: { nombre: string; motivo: string }[];
 }
 
 /** Una barra por fila: a favor, ni una cosa ni otra, en contra. */
-export function BarrasVoto({ barras, unidad, titulo, resaltado, medida, lados = ["a favor", "en contra"] }: Props) {
+export function BarrasVoto({ barras, unidad, titulo, resaltado, medida, ausentes = [], lados = ["a favor", "en contra"] }: Props) {
   const [lista, setLista] = useState<{ titulo: string; asuntos: Asunto[] } | null>(null);
   const hayResaltado = barras.some((b) => b.nombre === resaltado);
   if (!barras.length) return <p className="muted">No hay votos por partido con estos filtros.</p>;
@@ -67,6 +69,12 @@ export function BarrasVoto({ barras, unidad, titulo, resaltado, medida, lados = 
             </div></li>
           );
         })}
+        {ausentes.map(({ nombre, motivo }) => (
+          <li key={nombre} className={hayResaltado ? "barras__fila barras__fila--oculta" : "barras__fila"}><div className="barras__contenido">
+            <span className="barras__nombre">{nombre}</span>
+            <span className="barras__ausente">{motivo}</span>
+          </div></li>
+        ))}
       </ul>
       {lista && <ListaVotos titulo={lista.titulo} asuntos={lista.asuntos} onClose={() => setLista(null)} />}
     </>

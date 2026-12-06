@@ -1,4 +1,5 @@
 import { Pie } from "../shared/Pie/Pie.tsx";
+import { Contacto } from "../shared/Contacto/Contacto.tsx";
 import { Cabecera } from "../shared/Cabecera/Cabecera.tsx";
 import { DatasetContext, useDatasetLoader } from "../shared/data/useDataset.ts";
 import { EstadoVacio } from "../shared/EstadoVacio/EstadoVacio.tsx";
@@ -36,6 +37,7 @@ export function App() {
           </DatasetContext>
         )}
       </main>
+      <Contacto />
       {meta && <Pie fecha={fechaLarga(meta.actualizado.slice(0, 10))} />}
     </div>
   );

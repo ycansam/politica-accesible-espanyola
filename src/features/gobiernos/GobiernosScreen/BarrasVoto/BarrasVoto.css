@@ -13,6 +13,7 @@
 .barras__contenido { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); min-height: 0; overflow: clip; }
 .barras__nombre { font-weight: 600; }
 .barras__nombre small { font-weight: 400; color: var(--ink-2); }
+.barras__ausente { font-size: .8125rem; font-style: italic; color: var(--ink-2); }
 .barras__barra { display: flex; gap: 2px; height: .875rem; overflow: hidden; border-radius: 4px; }
 .barras__barra > span { min-width: 3px; flex-basis: 0; }
 .barras__cifras { display: flex; justify-content: space-between; font-size: .8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
