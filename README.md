@@ -11,7 +11,8 @@ Web no oficial: normas estatales del BOE por gobierno y por día, y votaciones d
 | Ruta | Qué hay |
 |---|---|
 | `ingest/` | Importador Node (`boe/`, `congreso/`) |
-| `src/app/` | Pantallas y navegación por hash |
+| `build/` | Al compilar: una página por ley, mapa del sitio y política de seguridad |
+| `src/app/` | Pantallas y navegación por direcciones (`/congreso/…`) |
 | `src/features/` | `congreso`, `leyes`, `calendario`, `gobiernos`, `glosario` |
 | `src/shared/` | Tipos, gobiernos, carga de datos, tarjetas, diálogos, scroll infinito |
 | `docs/` | Índice en `docs/README.md` |

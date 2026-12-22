@@ -7,10 +7,12 @@ import "./BarrasVoto.css";
 const mayuscula = (t: string) => t[0]!.toUpperCase() + t.slice(1);
 const pct = (n: number, total: number) => Math.round((n / total) * 100);
 
+const UNA = { propuestas: "propuesta", votaciones: "votación", "votos de otros partidos": "voto de otro partido" };
+
 interface Props {
   barras: Barra[];
   /** Qué se cuenta bajo cada nombre: «votaciones», «propuestas»… */
-  unidad: string;
+  unidad: keyof typeof UNA;
   /** Título de la ventana con las leyes que hay detrás de un porcentaje. */
   titulo: (barra: Barra, sentido: string) => string;
   /** Si está en las barras, las demás se pliegan. */
@@ -51,7 +53,7 @@ export function BarrasVoto({ barras, unidad, titulo, resaltado, medida, ausentes
           );
           return (
             <li key={b.nombre} className={clase}><div className="barras__contenido">
-              <span className="barras__nombre">{b.nombre.replace(/^el /, "El ")} <small>{b.total.toLocaleString("es-ES")} {unidad}</small></span>
+              <span className="barras__nombre">{b.nombre.replace(/^el /, "El ")} <small>{b.total.toLocaleString("es-ES")} {b.total === 1 ? UNA[unidad] : unidad}</small></span>
               <span className="barras__barra" role="img" aria-label={resumen} title={resumen}>
                 {b.favor > 0 && <span className="barras__favor" style={{ flexGrow: b.favor }} />}
                 {b.total - b.favor - b.contra > 0 && <span className="barras__resto" style={{ flexGrow: b.total - b.favor - b.contra }} />}

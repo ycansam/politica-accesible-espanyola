@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { mandatoDe, type Gobierno, type Mandato } from "../gobiernos.ts";
 import { agrupar } from "../services/agrupar.ts";
-import { mesAnio, mesLargo } from "./mesAnio.ts";
+import { mesLargo, tramoAnios } from "./mesAnio.ts";
 import { avance } from "./avance.ts";
 import { huecos, textoHueco } from "./huecos.ts";
 import { useBarraAlDeslizar } from "./useBarraAlDeslizar.ts";
@@ -23,9 +23,8 @@ interface Props {
 }
 
 const anteriores = (g: Gobierno) => g.partido === "—";
-/** Siempre de lo más reciente a lo más antiguo, como la línea. */
 const anios = (m: Mandato) =>
-  anteriores(m.gobierno) ? "Antes de 1976" : `${m.hasta ? mesAnio(m.hasta) : "Hoy"} – ${mesAnio(m.desde)}`;
+  anteriores(m.gobierno) ? "Antes de 1976" : tramoAnios(m.desde, m.hasta);
 /** Para lectores de pantalla: "2023.11" suena mal, el mes con letra no. */
 const dicho = (m: Mandato) =>
   anteriores(m.gobierno) ? "Antes de 1976" : `De ${mesLargo(m.desde)} a ${m.hasta ? mesLargo(m.hasta) : "hoy"}`;

@@ -24,5 +24,5 @@ export function huecos(m: Mandato, hoy: string): Hueco[] {
   });
 }
 
-/** «De 03.2019 a 05.2019», para decirlo con palabras. */
+/** «mar 2019 – may 2019». */
 export const textoHueco = (h: Hueco, hoy: string): string => `${mesAnio(h.desde)} – ${h.hasta > hoy ? "hoy" : mesAnio(h.hasta)}`;

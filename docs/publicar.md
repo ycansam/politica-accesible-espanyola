@@ -23,5 +23,10 @@
 5. Commit y push a `main`. GitHub Pages sirve la raíz de esa rama.
 6. Comprobar https://politicaaae.github.io/ y una ruta interior, como `/gobiernos`.
 
+## Qué genera la compilación
+- `build/paginas.ts`: una página por sección, por votación y por ley (los reales decretos no tienen), con su título para buscadores y redes, más `sitemap.xml` y `404.html`. Necesita `public/data/`; sin datos avisa y solo crea las secciones.
+- `build/seguridad.ts`: la política de seguridad (CSP). Si la web tiene que cargar algo de fuera, hay que añadirlo ahí.
+- `public/compartir.png`: la imagen que sale al compartir un enlace.
+
 ## Pendiente
 La web **no se actualiza sola**. Para automatizarlo, el repositorio del código debe publicar en el de la build con una clave de despliegue.

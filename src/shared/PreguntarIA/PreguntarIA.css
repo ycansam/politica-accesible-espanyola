@@ -1,18 +1,9 @@
 .preguntar-ia__boton { display: inline-flex; align-items: center; gap: var(--s1); font-size: .875rem; font-weight: 600; color: var(--brand); }
 .preguntar-ia__aviso { width: min(30rem, 92vw); padding: var(--s5); border: 1px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); }
-.preguntar-ia__aviso::backdrop { background: rgb(22 24 29 / 55%); }
+.preguntar-ia__aviso::backdrop { background: rgb(38 36 31 / 55%); }
 .preguntar-ia__aviso h2 { margin: 0 0 var(--s3); font-size: 1.2rem; }
 .preguntar-ia__aviso p { margin: 0 0 var(--s3); font-size: .9375rem; }
-.preguntar-ia__aviso .preguntar-ia__alerta { font-weight: 700; color: var(--ko-ink); }
+.preguntar-ia__aviso .preguntar-ia__rotulo { margin-bottom: var(--s1); font-weight: 700; }
+.preguntar-ia__pregunta { max-height: 11rem; overflow-y: auto; margin: 0 0 var(--s4); padding: var(--s3); border-left: 3px solid var(--line-strong); border-radius: 0 var(--r-md) var(--r-md) 0; background: var(--suave); font-size: .875rem; white-space: pre-line; overflow-wrap: anywhere; }
 .preguntar-ia__botones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s2); }
 .preguntar-ia__continuar { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--s3); border-radius: var(--r-md); background: var(--brand); color: var(--surface); font-weight: 600; text-decoration: none; }
-/* Señal muy suave de que es una acción destacada: fondo teñido y un halo que late tres veces y para. */
-.preguntar-ia .preguntar-ia__boton { --acento: #6d28d9; border-color: #c4b0f5; background: #f2ecff; color: #4c1d95; }
-.preguntar-ia .preguntar-ia__boton:hover { border-color: var(--acento); background: #e9defe; }
-@media (prefers-reduced-motion: no-preference) {
-  .preguntar-ia .preguntar-ia__boton { animation: preguntar-halo 2.4s ease-out .6s 3; }
-}
-@keyframes preguntar-halo {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--acento) 30%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 .45rem transparent; }
-}

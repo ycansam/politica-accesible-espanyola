@@ -1,4 +1,4 @@
-.linea-tiempo { margin-top: var(--s3); position: sticky; top: calc(var(--alto-cabecera) + var(--s5)); z-index: 3; min-width: 0; padding: var(--s3) var(--s4) var(--s2); background: var(--surface); border-radius: var(--r-lg); box-shadow: 0 calc(-1 * var(--s5) - 1px) 0 var(--bg), 0 1px 3px rgb(22 24 29 / 10%); }
+.linea-tiempo { margin-top: var(--s3); position: sticky; top: calc(var(--alto-cabecera) + var(--s5)); z-index: 3; min-width: 0; padding: var(--s3) var(--s4) var(--s2); background: var(--surface); border-radius: var(--r-lg); box-shadow: 0 calc(-1 * var(--s5) - 1px) 0 var(--bg), 0 1px 3px rgb(38 36 31 / 10%); }
 .linea-tiempo__gobiernos { display: flex; gap: var(--s3); list-style: none; margin: 0; padding: 0; overflow-x: auto; }
 .linea-tiempo__gobiernos > li { flex-shrink: 0; }
 .linea-tiempo__nombre { display: flex; align-items: center; gap: 6px; margin: 0 0 var(--s2); font-size: .875rem; font-weight: 700; white-space: nowrap; }
@@ -23,7 +23,7 @@
 /* Móvil: más aire, y la barra de deslizar separada de las fechas y visible solo al moverla.
    La sombra de arriba es corta para no tapar la barra de filtros. */
 @media (max-width: 47.99rem) {
-  .linea-tiempo { margin-top: 0; padding: var(--s3) var(--s3) var(--s1); box-shadow: 0 calc(-1 * var(--s2)) 0 var(--bg), 0 1px 3px rgb(22 24 29 / 10%); }
+  .linea-tiempo { margin-top: 0; padding: var(--s3) var(--s3) var(--s1); box-shadow: 0 calc(-1 * var(--s2)) 0 var(--bg), 0 1px 3px rgb(38 36 31 / 10%); }
   .linea-tiempo__gobiernos { gap: var(--s4); padding-bottom: var(--s2); scrollbar-width: thin; scrollbar-color: transparent transparent; }
   .linea-tiempo__gobiernos[data-moviendo] { scrollbar-color: var(--line-strong) transparent; }
   .linea-tiempo__nombre { margin-bottom: var(--s1); }
@@ -37,7 +37,7 @@
 .linea-tiempo__gobiernos { mask-image: linear-gradient(to right, var(--velo-antes, #000), #000 3rem, #000 calc(100% - 3rem), var(--velo-despues, #000)); }
 /* El botón es amplio para el dedo; lo que se ve es un círculo pequeño y suave. */
 .linea-tiempo__flecha { position: absolute; top: 50%; translate: 0 -50%; z-index: 1; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--surface); }
-.linea-tiempo__flecha::before { content: ""; position: absolute; inset: .4rem; border-radius: 50%; background: var(--brand); box-shadow: 0 4px 12px rgb(29 63 143 / 35%); }
+.linea-tiempo__flecha::before { content: ""; position: absolute; inset: .4rem; border-radius: 50%; background: var(--brand); box-shadow: 0 4px 12px rgb(47 44 39 / 35%); }
 .linea-tiempo__flecha svg { position: relative; }
 .linea-tiempo__flecha--antes { left: calc(-1 * var(--s3)); }
 .linea-tiempo__flecha--despues { right: calc(-1 * var(--s3)); }

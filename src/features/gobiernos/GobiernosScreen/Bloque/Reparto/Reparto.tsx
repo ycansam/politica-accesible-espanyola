@@ -8,7 +8,7 @@ export function Reparto({ total, partes }: { total: number; partes: { texto: str
   const todas = resto > 0 ? [...partes, { texto: "Sin decidir", valor: resto }] : partes;
   return (
     <figure className="reparto">
-      <figcaption className="reparto__total"><strong>{total.toLocaleString("es-ES")}</strong> leyes y decretos votados</figcaption>
+      <figcaption className="reparto__total"><strong>{total.toLocaleString("es-ES")}</strong> leyes y decretos tramitados</figcaption>
       <div className="reparto__barra" aria-hidden="true">
         {todas.map((p, i) => p.valor > 0 && <span key={p.texto} className={`reparto__tramo reparto__tramo--${TONOS[i]}`} style={{ flexGrow: p.valor }} title={`${p.texto}: ${p.valor}`} />)}
       </div>

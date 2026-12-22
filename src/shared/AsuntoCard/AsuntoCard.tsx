@@ -12,6 +12,7 @@ import { totalesPorBando } from "../services/posturas.ts";
 import { Totales } from "./Totales/Totales.tsx";
 import { Cifras } from "./Cifras/Cifras.tsx";
 import { abrirFicha } from "../navegacion/navegacion.ts";
+import { IconoTema } from "../IconoTema/IconoTema.tsx";
 import "./AsuntoCard.css";
 
 export function AsuntoCard({ asunto }: { asunto: Asunto }) {
@@ -31,10 +32,10 @@ export function AsuntoCard({ asunto }: { asunto: Asunto }) {
           <span className="muted">{asunto.autor}</span>
           {pasoVotado(asunto) && <span className="asunto-card__paso">{pasoVotado(asunto)}</span>}
           {!reparto && asunto.cifras ? <Totales cifras={asunto.cifras} />
-            : !reparto ? <span className="muted">No hay información suficiente sobre la votación</span>
+            : !reparto ? <span className="muted">Sin datos de la votación en las fuentes abiertas</span>
             : reparto.asentimiento ? <span>Aprobada sin votación: nadie se opuso</span>
             : <Cifras totales={totalesPorBando(reparto)} lados={lados} />}
-          <span className="muted">{asunto.clase} · {asunto.tema}</span>
+          <span className="muted asunto-card__tema"><IconoTema tema={asunto.tema} size={16} />{asunto.tema} · {asunto.clase}</span>
         </span>
       </button>
       {asunto.boeUrl && <EnlaceBoe url={asunto.boeUrl} />}

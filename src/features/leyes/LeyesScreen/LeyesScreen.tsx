@@ -7,9 +7,10 @@ import { NormaCard } from "../../../shared/NormaCard/NormaCard.tsx";
 import { Pantalla } from "../../../shared/Pantalla/Pantalla.tsx";
 import { SearchBox } from "../../../shared/SearchBox/SearchBox.tsx";
 import { Segmentado } from "../../../shared/Segmentado/Segmentado.tsx";
+import { Selector } from "../../../shared/Selector/Selector.tsx";
+import { IconoTema } from "../../../shared/IconoTema/IconoTema.tsx";
 import { BandaGobierno } from "./BandaGobierno/BandaGobierno.tsx";
 import { useLeyes } from "./useLeyes.ts";
-import "./LeyesScreen.css";
 
 export function LeyesScreen() {
   const s = useLeyes();
@@ -23,15 +24,9 @@ export function LeyesScreen() {
               <SearchBox value={s.texto} onChange={s.setTexto} placeholder="¿Qué buscas? Vivienda, pensiones…" />
             </MarcaFiltro>
             <MarcaFiltro activo={!!s.tema}>
-              <label className="leyes__tema">
-                Tema
-                <select value={s.tema} onChange={(e) => s.setTema(e.target.value)}>
-                  <option value="">Todos</option>
-                  {s.temas.map((t) => <option key={t}>{t}</option>)}
-                </select>
-              </label>
+              <Selector etiqueta="Tema" valor={s.tema} onChange={s.setTema} marca={(t) => t && <IconoTema tema={t} />} opciones={[{ id: "", texto: "Todos los temas" }, ...s.temas.map((t) => ({ id: t, texto: t }))]} />
             </MarcaFiltro>
-            <MarcaFiltro activo={s.filtro !== "leyes"}>
+            <MarcaFiltro activo={s.tipoTocado}>
               <Segmentado etiqueta="Tipo" opciones={s.tipos} valor={s.filtro} onChange={s.setFiltro} />
             </MarcaFiltro>
           </BarraFiltros>

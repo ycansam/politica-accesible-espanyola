@@ -7,7 +7,7 @@ export function Totales({ cifras }: { cifras: NonNullable<Asunto["cifras"]> }) {
     <>
       <BarraVotos totales={{ apoya: cifras.si, rechaza: cifras.no, abstiene: cifras.abstencion, ausente: 0 }} tamano="pequena" />
       <span>{cifras.si} a favor · {cifras.no} en contra</span>
-      <span className="muted">El Congreso no ha publicado en datos el voto de cada partido.</span>
+      <span className="muted">Solo hay totales: el Congreso no ha publicado en datos abiertos qué votó cada partido.</span>
     </>
   );
 }

@@ -4,7 +4,7 @@
 .barras__leyenda li::before { content: ""; width: .75rem; height: .75rem; border-radius: 3px; }
 .barras__leyenda .barras__favor::before, .barras__barra .barras__favor { background: var(--v-favor); }
 .barras__leyenda .barras__resto::before, .barras__barra .barras__resto { background: var(--v-ausente); }
-.barras__leyenda .barras__contra::before, .barras__barra .barras__contra { background: var(--v-contra); }
+.barras__leyenda .barras__contra::before, .barras__barra .barras__contra { background: var(--trama-contra), var(--v-contra); }
 .barras { display: grid; }
 /* La fila se pliega de 1fr a 0fr: el resto sube deslizándose, sin saltos. El hueco va en el margen para plegarse con ella. */
 .barras__fila { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; margin-bottom: var(--s3); }

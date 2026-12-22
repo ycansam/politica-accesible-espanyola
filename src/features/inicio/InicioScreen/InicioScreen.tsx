@@ -1,6 +1,9 @@
 import { Enlace } from "../../../shared/navegacion/Enlace.tsx";
 import { Icono } from "../../../shared/Icono/Icono.tsx";
-import { useDataset } from "../../../shared/data/useDataset.ts";
+import type { Inicio } from "../../../shared/services/inicio.ts";
+import { Buscador } from "./Buscador/Buscador.tsx";
+import { SoyDe } from "./ComoMeAfecta/SoyDe.tsx";
+import { HemicicloPortada } from "./Hemiciclo/HemicicloPortada.tsx";
 import { QuePuedesVer } from "./QuePuedesVer/QuePuedesVer.tsx";
 import { Proyecto } from "./Proyecto/Proyecto.tsx";
 import { Resumen } from "./Resumen/Resumen.tsx";
@@ -14,20 +17,21 @@ const CAMINOS = [
   { ruta: "glosario", icono: "libro", titulo: "Glosario", texto: "Las palabras, en sencillo" },
 ] as const;
 
-export function InicioScreen() {
-  const { asuntos } = useDataset();
-  const ultimas = asuntos.filter((a) => a.estado === "adelante").slice(0, 3);
-  const pendientes = asuntos.filter((a) => a.estado === "debate").slice(0, 3);
+export function InicioScreen({ datos }: { datos: Inicio }) {
   return (
     <section className="inicio">
       <header className="inicio__portada">
+        <HemicicloPortada />
         <h1 className="inicio__titulo">Las leyes de España, en claro</h1>
         <p className="inicio__texto">Qué se aprueba, quién lo vota y cómo te afecta.</p>
+        <Buscador />
         <p className="inicio__aviso">Títulos y resúmenes generados con inteligencia artificial. Los datos válidos son los oficiales.</p>
-        <Enlace className="inicio__accion" ruta="congreso">Ver las votaciones</Enlace>
       </header>
-      <Proyecto />
-      <QuePuedesVer />
+      <SoyDe />
+      <div className="inicio__novedades">
+        <Resumen titulo="Lo último aprobado" asuntos={datos.ultimas} />
+        <Resumen titulo="Pendiente de decidir" asuntos={datos.pendientes} />
+      </div>
       <section className="inicio__explorar" aria-labelledby="inicio-explorar">
         <h2 id="inicio-explorar">¿Qué quieres consultar?</h2>
         <p>Elige una sección para empezar.</p>
@@ -44,10 +48,8 @@ export function InicioScreen() {
         ))}
         </ul>
       </section>
-      <div className="inicio__novedades">
-        <Resumen titulo="Lo último aprobado" asuntos={ultimas} />
-        <Resumen titulo="Pendiente de decidir" asuntos={pendientes} />
-      </div>
+      <Proyecto datos={datos} />
+      <QuePuedesVer />
     </section>
   );
 }

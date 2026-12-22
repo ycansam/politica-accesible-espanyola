@@ -1,18 +1,20 @@
 import { Enlace } from "../navegacion/Enlace.tsx";
 import { Icono, type NombreIcono } from "../Icono/Icono.tsx";
-import { MenuLateral } from "./MenuLateral/MenuLateral.tsx";
+import { Logo } from "../Logo/Logo.tsx";
 import "./Cabecera.css";
 
 export interface Pestana {
   id: string;
   texto: string;
+  /** Para la barra del móvil, donde «texto» no cabe. */
+  corto?: string;
   icono: NombreIcono;
 }
 
 export function Cabecera({ pestanas, activa, fecha }: { pestanas: Pestana[]; activa: string; fecha: string | null }) {
   return (
     <header className="cabecera">
-      <Enlace className="cabecera__marca" ruta="" title="Ir al inicio" aria-current={activa === "inicio" ? "page" : undefined}><Icono nombre="votos" size={24} /> PoliticAAAE</Enlace>
+      <Enlace className="cabecera__marca" ruta="" title="Ir al inicio" aria-current={activa === "inicio" ? "page" : undefined}><Logo /> PoliticAAAE</Enlace>
       <nav className="cabecera__nav" aria-label="Secciones">
         {pestanas.map((p) => (
           <Enlace key={p.id} ruta={p.id} aria-current={p.id === activa ? "page" : undefined}>
@@ -21,7 +23,6 @@ export function Cabecera({ pestanas, activa, fecha }: { pestanas: Pestana[]; act
         ))}
       </nav>
       {fecha && <span className="cabecera__fecha muted">Datos al {fecha}</span>}
-      <MenuLateral pestanas={pestanas} activa={activa} fecha={fecha} />
     </header>
   );
 }

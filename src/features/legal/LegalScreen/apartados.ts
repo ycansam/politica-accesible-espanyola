@@ -21,10 +21,11 @@ export const APARTADOS: { titulo: string; parrafos: string[] }[] = [
     "Los datos oficiales y el material de terceros no son nuestros y se rigen por sus propias condiciones.",
   ] },
   { titulo: "Preguntar a ChatGPT", parrafos: [
-    "El botón «Preguntar a ChatGPT» abre un servicio externo de OpenAI en otra pestaña, con una pregunta ya escrita sobre la ley o la duda. Solo se envía si lo pulsas y se rige por las condiciones y la privacidad de OpenAI. Sus respuestas no son nuestras y pueden contener errores.",
+    "El botón «Preguntar a ChatGPT» abre un servicio externo de OpenAI en otra pestaña, con una pregunta ya escrita sobre la ley o la duda, que te enseñamos antes. Solo se envía si lo pulsas y se rige por las condiciones y la privacidad de OpenAI. Sus respuestas no son nuestras y pueden contener errores.",
   ] },
   { titulo: "Privacidad y cookies", parrafos: [
-    "No pedimos registro ni datos personales. No usamos cookies, publicidad ni herramientas de analítica, y los filtros que eliges no salen de tu navegador.",
+    "No pedimos registro ni datos personales. No usamos cookies, publicidad ni herramientas de analítica, y los filtros que eliges se aplican en tu navegador.",
+    "Los filtros aparecen también en la dirección de la página (por ejemplo, «?soy=pensionista») para que puedas volver a ellos o compartirlos. Si envías esa dirección, quien la reciba los verá; y si abres o recargas una página con filtros, su dirección llega a GitHub Pages como la de cualquier visita.",
     "La web se aloja en GitHub Pages: GitHub puede registrar datos técnicos de las visitas, como la dirección IP, según su propia política de privacidad. Los enlaces a otras webs se rigen por las suyas.",
   ] },
 ];

@@ -12,10 +12,7 @@
 .proyecto__icono { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--tag-ley-bg); color: var(--brand); }
 .proyecto__pasos h3 { margin: 0; font-size: 1.0625rem; }
 .proyecto__pasos p { grid-column: 1 / -1; margin: 0; line-height: 1.5; color: var(--ink-2); }
-.proyecto__derechos { margin: 0; font-size: .8125rem; color: var(--ink-2); }
-.proyecto__mas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s5); margin: 0; }
 @media (max-width: 47.99rem) {
-  .proyecto__codigo { display: none; }
 }
 @media (max-width: 47.99rem) {
   .proyecto__portada { gap: var(--s3); padding: var(--s4); }

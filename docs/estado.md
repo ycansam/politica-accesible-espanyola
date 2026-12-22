@@ -9,8 +9,14 @@ Web para quien no sigue la política: información clara y directa, sin cuentas.
 - «Leyes aprobadas» (BOE) por tema, tipo y gobierno; calendario.
 - Temas por palabras del título (`temas.ts`), orientativos.
 - No se muestran peticiones al Gobierno (proposiciones no de ley, mociones) ni tratados.
+- Colores neutros (tinta y papel): ningún color de la web puede parecerse al de un partido; los de partido solo se usan en sus datos.
+- Portada con buscador y «¿Cómo me afecta?»; solo descarga `inicio.json`. El resto de datos, al entrar en una sección.
+- Los filtros van en la dirección (`valores.ts` de cada pantalla); buscar un texto mira en todos los resultados y gobiernos.
+- Aviso arriba si los datos tienen más de cinco días (`antiguedad.ts`).
+- Móvil: se maneja con el pulgar derecho; secciones y «Menú» en `BarraMovil`, «Filtros» flotando encima y los botones de la ficha abajo.
 
 ## Pendiente
+- Modo oscuro.
 - Terminar la descarga desde 2011 y revisar los veredictos de legislaturas antiguas.
 - Programar la actualización diaria.
 - Fichas de diputados.

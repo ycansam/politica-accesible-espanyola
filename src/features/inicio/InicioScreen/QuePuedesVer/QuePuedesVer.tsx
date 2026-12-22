@@ -3,7 +3,7 @@ import "./QuePuedesVer.css";
 
 const COSAS: { icono: NombreIcono; titulo: string; texto: string }[] = [
   { icono: "documento", titulo: "Al abrir una ley", texto: "Una explicación en sencillo, cómo puede afectarte, qué votó cada partido (cuando consta) y el enlace al texto oficial del BOE." },
-  { icono: "externo", titulo: "Preguntar a ChatGPT", texto: "El botón abre ChatGPT en otra pestaña con la pregunta ya escrita. Es un servicio externo y puede equivocarse: contrasta con el texto oficial." },
+  { icono: "externo", titulo: "Preguntar a ChatGPT", texto: "El botón abre ChatGPT en otra pestaña con la pregunta ya escrita, que puedes leer antes. Es un servicio externo y puede equivocarse: contrasta con el texto oficial." },
   { icono: "filtros", titulo: "Filtrar lo que te importa", texto: "Busca por tema o palabra y, en las votaciones, por partido o según quién eres: inquilino, autónomo, pensionista…" },
 ];
 

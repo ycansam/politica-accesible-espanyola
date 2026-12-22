@@ -1,5 +1,6 @@
 import { useExplicacion } from "./useExplicacion.ts";
 import { TITULOS } from "./perfiles.ts";
+import { Icono } from "../../../Icono/Icono.tsx";
 import "./ComoMeAfecta.css";
 
 export function ComoMeAfecta({ id }: { id: string }) {
@@ -11,6 +12,7 @@ export function ComoMeAfecta({ id }: { id: string }) {
   }
   return (
     <section className="afecta">
+      {explicacion.soloTitulo && <p className="afecta__origen"><Icono nombre="info" size={16} />Deducido solo del título: no hemos leído el texto</p>}
       <h3 className="afecta__titulo">{explicacion.soloTitulo || explicacion.propuesta ? "Qué proponía" : "Qué significa"}</h3>
       <p>{explicacion.que}</p>
       {explicacion.afecta.length > 0 && (

@@ -10,7 +10,8 @@ export function useCalendario() {
   const pendientes = useMemo(() => asuntos.filter((a) => a.estado === "debate").sort((a, b) => b.fecha.localeCompare(a.fecha)), [asuntos]);
   const cuentas = useMemo(() => contarPorFecha(aprobadas.map((a) => a.fecha)), [aprobadas]);
   const [hoy] = useState(() => new Date().toLocaleDateString("sv-SE"));
-  const [fecha, setFecha] = useState(hoy);
+  // Se empieza por el último mes en que se aprobó algo: el de hoy puede estar vacío.
+  const [fecha, setFecha] = useState(() => { const ultima = aprobadas[0]?.fecha; return !ultima || ultima.slice(0, 7) === hoy.slice(0, 7) ? hoy : ultima; });
   const [nivel, setNivel] = useState<Nivel>("mes");
 
   const ORDEN: Nivel[] = ["dia", "mes", "anio"];

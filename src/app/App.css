@@ -1,4 +1,4 @@
-.app { --margen: clamp(1rem, 3vw, 3rem); max-width: 120rem; margin: 0 auto; padding: 0 var(--margen) var(--s6); }
+.app { --margen: max(clamp(1rem, 3vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right)); max-width: 120rem; margin: 0 auto; padding: 0 var(--margen) var(--s6); }
 /* Con panel de filtros la página usa todo el ancho, para que el panel llegue al borde. */
 .app:has(.panel-filtros) { max-width: none; }
 /* Solo aparece al llegar con el teclado. */
@@ -10,3 +10,10 @@
   #contenido > section { animation: seccion-entra .2s ease backwards; }
 }
 @keyframes seccion-entra { from { opacity: 0; } }
+/* Datos sin actualizar desde hace días: se dice arriba, no escondido en el pie. */
+.app__retraso { margin: 0 0 var(--s4); padding: var(--s2) var(--s4); border-radius: var(--r-md); background: var(--tag-urg-bg); color: var(--tag-urg-ink); font-size: .9375rem; text-align: center; }
+.app__abriendo { position: fixed; z-index: 10; inset: auto 0 calc(var(--alto-barra) + var(--s5)); width: fit-content; margin: 0 auto; padding: var(--s3) var(--s5); border-radius: 999px; background: var(--brand); color: var(--surface); font-weight: 600; }
+/* Móvil: la barra de abajo no tapa el final de la página. */
+@media (max-width: 47.99rem) {
+  .app { padding-bottom: calc(var(--alto-barra) + var(--s5)); }
+}

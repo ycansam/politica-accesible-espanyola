@@ -1,4 +1,3 @@
-import { useAlBajar } from "../../scroll/useAlBajar.ts";
 import { useState, type ReactNode } from "react";
 import { Icono } from "../../Icono/Icono.tsx";
 import "./PanelFiltros.css";
@@ -6,9 +5,8 @@ import "./PanelFiltros.css";
 export function PanelFiltros({ activos, onRestablecer, children }: { activos: number; onRestablecer?: () => void; children: ReactNode }) {
   // En pantallas anchas empieza abierto; en móvil taparía las leyes.
   const [abierto, setAbierto] = useState(() => window.matchMedia("(min-width: 64rem)").matches);
-  const oculta = useAlBajar();
   return (
-    <aside className={`panel-filtros${abierto ? " panel-filtros--abierto" : ""}${oculta ? " panel-filtros--oculta" : ""}`} onKeyDown={(e) => { if (e.key === "Escape") setAbierto(false); }}>
+    <aside className={`panel-filtros${abierto ? " panel-filtros--abierto" : ""}`} onKeyDown={(e) => { if (e.key === "Escape") setAbierto(false); }}>
       <button className="panel-filtros__boton" aria-expanded={abierto} aria-controls="panel-filtros"
         aria-label={`${abierto ? "Ocultar" : "Mostrar"} filtros${activos ? ` (${activos} aplicados)` : ""}`} onClick={() => setAbierto(!abierto)}>
         <Icono nombre="filtros" />

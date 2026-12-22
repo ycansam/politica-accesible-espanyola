@@ -43,7 +43,7 @@ export function AsuntoDialogo({ asunto, onClose }: { asunto: Asunto; onClose: ()
       )}
       {pasoVotado(asunto) && <p><strong>{pasoVotado(asunto)}</strong></p>}
       {asunto.boeUrl ? <EnlaceBoe url={asunto.boeUrl} /> : <p className="muted">Sin enlace al BOE: no llegó a publicarse como ley o no hemos podido identificar su publicación.</p>}
-      {asunto.reparto ? <VotoDetalle votacion={asunto.reparto} /> : asunto.cifras ? <Totales cifras={asunto.cifras} /> : <p className="muted">No hay información suficiente sobre la votación.</p>}
+      {asunto.reparto ? <VotoDetalle votacion={asunto.reparto} /> : asunto.cifras ? <Totales cifras={asunto.cifras} /> : <p className="muted">No sabemos qué votó cada partido: las fuentes abiertas que usamos no traen esta votación. Puede estar en el Diario de Sesiones del Congreso.</p>}
       {asunto.clase === "Ley" && <Expediente id={asunto.id} />}
       <details className="asunto-dialogo__oficial">
         <summary>Nombre oficial y quién la propuso</summary>

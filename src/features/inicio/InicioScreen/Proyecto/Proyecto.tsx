@@ -1,6 +1,5 @@
-import { useDataset } from "../../../../shared/data/useDataset.ts";
+import type { Inicio } from "../../../../shared/services/inicio.ts";
 import { Icono, type NombreIcono } from "../../../../shared/Icono/Icono.tsx";
-import { Enlace } from "../../../../shared/navegacion/Enlace.tsx";
 import "./Proyecto.css";
 
 const PASOS: { icono: NombreIcono; titulo: string; texto: string }[] = [
@@ -9,12 +8,11 @@ const PASOS: { icono: NombreIcono; titulo: string; texto: string }[] = [
   { icono: "votos", titulo: "Qué no es", texto: "No es una web oficial ni de ningún partido. Es gratuita, sin publicidad, sin registro y sin cookies." },
 ];
 
-export function Proyecto() {
-  const { asuntos, normas } = useDataset();
+export function Proyecto({ datos }: { datos: Inicio }) {
   const cifras = [
-    { numero: normas.length, texto: "normas del BOE" },
-    { numero: asuntos.length, texto: "leyes y decretos votados" },
-    { numero: asuntos.filter((a) => a.estado === "adelante").length, texto: "salieron adelante" },
+    { numero: datos.normas, texto: "normas del BOE" },
+    { numero: datos.asuntos, texto: "leyes y decretos tramitados" },
+    { numero: datos.adelante, texto: "salieron adelante" },
   ];
   return (
     <section className="proyecto" aria-labelledby="proyecto-titulo">
@@ -35,11 +33,6 @@ export function Proyecto() {
           <li key={p.titulo}><span className="proyecto__icono"><Icono nombre={p.icono} size={22} /></span><h3>{p.titulo}</h3><p>{p.texto}</p></li>
         ))}
       </ul>
-      <p className="proyecto__mas">
-        <Enlace ruta="legal">Aviso legal y condiciones</Enlace>
-        <a className="proyecto__codigo" href="https://github.com/ycansam/politica-accesible-espanyola">Código en GitHub</a>
-      </p>
-      <p className="proyecto__derechos">© 2026 PoliticAAAE. Todos los derechos reservados.</p>
     </section>
   );
 }

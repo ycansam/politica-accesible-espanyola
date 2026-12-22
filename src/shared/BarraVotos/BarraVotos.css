@@ -5,5 +5,5 @@
 .barra-votos__tramo--apoya { background: var(--v-favor); }
 .barra-votos__tramo--abstiene { background: var(--v-abst); }
 .barra-votos__tramo--ausente { background: var(--v-ausente); }
-.barra-votos__tramo--rechaza { background: var(--v-contra); }
+.barra-votos__tramo--rechaza { background: var(--trama-contra), var(--v-contra); }
 .barra-votos__mayoria { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--ink); }

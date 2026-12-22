@@ -6,7 +6,7 @@
 .legislaturas__color { width: .75rem; height: .75rem; border-radius: 50%; }
 .legislaturas__barra { display: flex; gap: 2px; height: .625rem; overflow: hidden; border-radius: 4px; }
 .legislaturas__si { background: var(--v-favor); }
-.legislaturas__no { background: var(--v-contra); }
+.legislaturas__no { background: var(--trama-contra), var(--v-contra); }
 .legislaturas__resto { background: var(--v-ausente); }
 .legislaturas__cifras { font-size: .8125rem; color: var(--ink-2); }
 @media (max-width: 47.99rem) {

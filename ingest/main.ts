@@ -9,6 +9,7 @@ import { fetchNorms } from "./boe/fetchNorms.ts";
 import { linkVotes } from "./congreso/linkVotes.ts";
 import { readVotes } from "./congreso/readVotes.ts";
 import { completar, readEscrutinio } from "./escrutinio/readDb.ts";
+import { resumenDeInicio } from "../src/shared/services/inicio.ts";
 import { readIniciativas } from "./escrutinio/readIniciativas.ts";
 
 const root = join(import.meta.dirname, "..");
@@ -52,5 +53,6 @@ meta.ultimaVotacion = meta.diasVotacion.at(-1) ?? null;
 await save("fichas.json", fichas);
 for (const [anio, delAnio] of porAnio) await save(`votos/${anio}.json`, delAnio);
 await rm(join(out, "votaciones.json"), { force: true }); // formato anterior
+await save("inicio.json", resumenDeInicio(norms.length, completos, meta.actualizado));
 await save("meta.json", meta);
 console.log(`${norms.length} normas (hasta ${meta.ultimaPublicacion}), ${votes.length} votaciones`);

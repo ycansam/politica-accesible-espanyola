@@ -1,0 +1,34 @@
+.barra-movil, .menu-movil:not([open]) { display: none; }
+.barra-movil__boton { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 0; height: 3.5rem; margin: 0; padding: 0; border: 0; border-radius: var(--r-md); background: none; color: var(--ink-2); font-size: .75rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
+.barra-movil__boton:is([aria-current="page"], .barra-movil__boton--activo) { background: var(--suave); color: var(--brand); font-weight: 700; }
+.menu-movil { position: fixed; inset: auto 0 0; width: 100%; max-width: none; max-height: 85dvh; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; border: 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface); color: var(--ink); }
+.menu-movil::backdrop { background: rgb(38 36 31 / 55%); }
+.menu-movil__hoja { padding: var(--s4) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom)); }
+/* Dos columnas: la hoja es baja y todo queda en la mitad inferior de la pantalla. */
+.menu-movil__lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin: 0; padding: 0 var(--s2); list-style: none; }
+.menu-movil__lista a { display: flex; align-items: center; gap: var(--s2); min-height: 3.5rem; padding: var(--s2) var(--s3); border: 1px solid var(--line); border-radius: var(--r-md); color: var(--ink); font-weight: 600; line-height: 1.2; text-decoration: none; }
+.menu-movil__lista a svg { flex: none; }
+.menu-movil__lista a[aria-current="page"] { border-color: var(--brand); background: var(--suave); color: var(--brand); }
+/* Con un número impar, la última ocupa la fila. */
+.menu-movil__lista li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.menu-movil__pie { display: grid; grid-template-columns: 4fr 1fr; align-items: center; margin-top: var(--s2); }
+.menu-movil__pie span { padding-left: var(--s2); font-size: .875rem; }
+@media (max-width: 47.99rem) {
+  .barra-movil { position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: var(--s1) var(--s2) calc(var(--s1) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  html:has(.menu-movil[open]) { overflow: hidden; }
+}
+/* Si la pantalla se ensancha con la hoja abierta (al girar el móvil), manda la cabecera. */
+@media (min-width: 48rem) { .menu-movil { display: none; } }
+@media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  .menu-movil { translate: 0 100%; transition: translate .28s cubic-bezier(.32, .72, 0, 1), overlay .28s allow-discrete, display .28s allow-discrete; }
+  .menu-movil[open] { translate: 0 0; }
+  @starting-style { .menu-movil[open] { translate: 0 100%; } }
+  .menu-movil::backdrop { opacity: 0; transition: opacity .28s ease, overlay .28s allow-discrete, display .28s allow-discrete; }
+  .menu-movil[open]::backdrop { opacity: 1; }
+  @starting-style { .menu-movil[open]::backdrop { opacity: 0; } }
+}
+/* Móviles muy estrechos: los nombres no deben tocarse. */
+@media (max-width: 22rem) {
+  .barra-movil { padding-inline: 0; }
+  .barra-movil__boton { font-size: .6875rem; letter-spacing: -.01em; }
+}

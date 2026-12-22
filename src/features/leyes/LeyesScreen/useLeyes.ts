@@ -3,10 +3,13 @@ import { useDataset } from "../../../shared/data/useDataset.ts";
 import { desdeMandato, gobiernoDe, mandatosCon } from "../../../shared/gobiernos.ts";
 import { useInfiniteList } from "../../../shared/InfiniteScroll/useInfiniteList.ts";
 import { idDelEnlace } from "../../../shared/navegacion/fichaEnlazada.ts";
+import { consultaActual } from "../../../shared/navegacion/navegacion.ts";
+import { useFiltrosEnDireccion } from "../../../shared/navegacion/useFiltrosEnDireccion.ts";
 import { agrupar, contar } from "../../../shared/services/agrupar.ts";
 import { mesTitulo, plano } from "../../../shared/services/format.ts";
 import { TEMAS, temaDe } from "../../../shared/services/temas.ts";
 import type { Norma, Rango } from "../../../shared/types.ts";
+import { cambiar, escribirValores, leerValores, tipoDePartida, VACIOS, type Valores } from "./valores.ts";
 
 export const FILTROS: Record<string, { texto: string; frase: string; rangos: Rango[] | null }> = {
   leyes: { texto: "Leyes", frase: "Leyes: las aprueban el Congreso y el Senado.", rangos: ["Ley", "Ley Orgánica", "Constitución"] },
@@ -21,9 +24,16 @@ const incluye = (filtro: string, n: Norma) => FILTROS[filtro]?.rangos?.includes(
 export function useLeyes() {
   const { normas } = useDataset();
   const [enlazada] = useState(() => normas.find((n) => n.id === idDelEnlace("norma")));
-  const [filtro, setFiltro] = useState(() => (enlazada && !incluye("leyes", enlazada) ? "todo" : "leyes"));
-  const [texto, setTexto] = useState("");
-  const [tema, setTema] = useState("");
+  const [valores, setValores] = useState(() => {
+    const v = leerValores(new URLSearchParams(consultaActual()));
+    return enlazada && !incluye(v.filtro, enlazada) ? { ...v, filtro: "todo" } : v;
+  });
+  useFiltrosEnDireccion(escribirValores(valores), (p) => setValores(leerValores(p)));
+  const { filtro, texto, tema } = valores;
+  const poner = (cambio: Partial<Valores>) => setValores((v) => cambiar(v, cambio));
+  const setFiltro = (v: string) => poner({ filtro: v });
+  const setTexto = (v: string) => poner({ texto: v });
+  const setTema = (v: string) => poner({ tema: v });
   const busqueda = plano(texto);
   const base = useMemo(() => normas.filter((n) =>
     (!tema || temaDe(n.titulo) === tema) &&
@@ -38,7 +48,7 @@ export function useLeyes() {
   const totales = contar(filtradas, clave);
   const porGobierno = contar(filtradas, (n) => gobiernoDe(n.disposicion).id);
   const activos = [
-    filtro !== "leyes" && { texto: filtro === "todo" ? "Todas las normas" : FILTROS[filtro]!.texto, quitar: () => setFiltro("leyes") },
+    filtro !== tipoDePartida(texto) && { texto: filtro === "todo" ? "Todas las normas" : FILTROS[filtro]!.texto, quitar: () => setFiltro(tipoDePartida(texto)) },
     texto && { texto: `Búsqueda: «${texto}»`, quitar: () => setTexto("") },
     tema && { texto: `Tema: ${tema}`, quitar: () => setTema("") },
   ].filter((f) => !!f);
@@ -52,7 +62,8 @@ export function useLeyes() {
     tipos: Object.entries(FILTROS).map(([id, f]) => ({ id, texto: f.texto, cuenta: base.filter((n) => incluye(id, n)).length })),
     frase: FILTROS[filtro]?.frase,
     grupos: agrupar(pager.visible, clave).map((g) => ({ ...g, titulo: mesTitulo(g.clave.split("|")[1]!), total: totales.get(g.clave) ?? 0 })),
-    restablecer: () => { setFiltro("leyes"); setTema(""); setTexto(""); },
-    quitarFiltros: () => { setFiltro("todo"); setTema(""); setTexto(""); },
+    tipoTocado: filtro !== tipoDePartida(texto),
+    restablecer: () => setValores(VACIOS),
+    quitarFiltros: () => setValores({ ...VACIOS, filtro: "todo" }),
   };
 }

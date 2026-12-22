@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mesAnio, mesLargo } from "./mesAnio.ts";
+import { mesAnio, mesLargo, tramoAnios } from "./mesAnio.ts";
 
-test("mesAnio deja mes y año separados por un punto", () => {
-  assert.equal(mesAnio("2023-04-17"), "04.2023");
-  assert.equal(mesAnio("2018-06-02"), "06.2018");
+test("mesAnio abrevia el mes", () => {
+  assert.equal(mesAnio("2023-04-17"), "abr 2023");
+  assert.equal(mesAnio("2018-06-02"), "jun 2018");
+});
+
+test("tramoAnios va del principio al final", () => {
+  assert.equal(tramoAnios("2016-10-31", "2018-06-02"), "2016 – 2018");
+  assert.equal(tramoAnios("2023-11-17", null), "2023 – hoy");
 });
 
 test("mesLargo escribe el mes entero", () => {

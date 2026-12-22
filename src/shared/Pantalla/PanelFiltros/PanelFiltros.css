@@ -104,7 +104,7 @@
 @media (max-width: 63.99rem) {
   .panel-filtros { border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); }
   .panel-filtros .panel-filtros__boton { border-radius: var(--r-md); color: var(--brand); }
-  .panel-filtros__fondo { display: block; position: fixed; inset: 0; z-index: 6; background: rgb(22 24 29 / .55); opacity: 0; visibility: hidden; }
+  .panel-filtros__fondo { display: block; position: fixed; inset: 0; z-index: 6; background: rgb(38 36 31 / .55); opacity: 0; visibility: hidden; }
   .panel-filtros--abierto .panel-filtros__fondo { opacity: 1; visibility: visible; }
   .panel-filtros .panel-filtros__plegable { display: block; position: fixed; inset: auto 0 0; z-index: 7; max-height: 82dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border-radius: var(--r-lg) var(--r-lg) 0 0; opacity: 1; translate: 0 100%; }
   .panel-filtros.panel-filtros--abierto .panel-filtros__plegable { translate: 0 0; }
@@ -122,7 +122,7 @@
   .panel-filtros .panel-filtros__contenido { gap: var(--s3); }
 }
 
-/* Móvil: barra «Filtros» pegada bajo la cabecera; al bajar se esconde y al subir vuelve.
+/* Tableta: barra «Filtros» pegada bajo la cabecera.
    Su hoja ocupa tres cuartos de la pantalla. */
 @media (max-width: 63.99rem) {
   :root { --alto-filtros: 3.25rem; }
@@ -136,18 +136,6 @@
   .panel-filtros .panel-filtros__contenido { min-height: calc(75dvh - 1.25rem); align-content: start; grid-auto-rows: max-content; }
   .app:has(.panel-filtros) :is(.linea-tiempo, .indicador-filtro) { top: calc(var(--alto-cabecera) + var(--alto-filtros) + var(--s2)); }
 }
-@media (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
-  .panel-filtros { transition: top .25s cubic-bezier(.32, .72, 0, 1); }
-}
-/* En móvil, al bajar la barra se mete bajo la cabecera, que no se mueve. */
-@media (max-width: 47.99rem) {
-  .panel-filtros.panel-filtros--oculta:not(.panel-filtros--abierto, :focus-within) { top: calc(var(--alto-cabecera) - var(--alto-filtros) - 2px); }
-  .app:has(.panel-filtros--oculta) :is(.linea-tiempo, .indicador-filtro) { top: calc(var(--alto-cabecera) + var(--s2)); }
-}
-@media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
-  .app :is(.linea-tiempo, .indicador-filtro) { transition: top .25s cubic-bezier(.32, .72, 0, 1); }
-}
-
 /* Pie del panel: restablecer y, en móvil, ver resultados. */
 .panel-filtros__pie { display: grid; gap: var(--s2); margin-top: var(--s3); }
 .panel-filtros .panel-filtros__contenido .panel-filtros__restablecer { min-height: 2.75rem; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font-weight: 600; }
@@ -169,4 +157,15 @@
   .panel-filtros .panel-filtros__contenido { display: flex; flex-direction: column; }
   .panel-filtros .panel-filtros__contenido > * { flex: none; }
   .panel-filtros .panel-filtros__contenido > .panel-filtros__pie { margin-top: auto; }
+}
+
+/* Móvil: «Filtros» flota abajo a la derecha, sobre la barra de secciones, donde llega el pulgar. */
+@media (max-width: 47.99rem) {
+  :root { --alto-filtros: 0rem; }
+  .panel-filtros { position: fixed; top: auto; right: var(--margen); bottom: calc(var(--alto-barra) + var(--s3)); display: flex; flex-direction: row-reverse; gap: var(--s2); margin: 0; padding: 0; border: 0; background: none; }
+  .panel-filtros .panel-filtros__boton { min-height: 3.25rem; margin: 0; padding-inline: var(--s5); border: 0; background: var(--brand); color: var(--surface); font-size: 1rem; box-shadow: 0 6px 20px rgb(38 36 31 / 30%); }
+  .panel-filtros .panel-filtros__boton .panel-filtros__numero { background: var(--surface); color: var(--brand); }
+  .panel-filtros .panel-filtros__quitar { min-height: 3.25rem; padding-inline: var(--s4); border: 1px solid var(--line-strong); border-radius: 99px; background: var(--surface); text-decoration: none; box-shadow: 0 6px 20px rgb(38 36 31 / 18%); }
+  /* El botón flotante no tapa lo último de la página. */
+  .app:has(.panel-filtros) { padding-bottom: calc(var(--alto-barra) + 5.5rem); }
 }

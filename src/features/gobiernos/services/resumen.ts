@@ -14,7 +14,7 @@ export function resumir(asuntos: Asunto[], partido: string): Resumen {
   const cuenta = (estado: Asunto["estado"]) => asuntos.filter((a) => a.estado === estado).length;
   return {
     cifras: [
-      { texto: "Votadas", valor: asuntos.length },
+      { texto: "Tramitadas", valor: asuntos.length },
       { texto: "Aprobadas", valor: cuenta("adelante") },
       { texto: "Rechazadas", valor: cuenta("fracaso") },
       { texto: "Sin terminar", valor: cuenta("caducada") },

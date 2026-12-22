@@ -9,12 +9,20 @@ interface Estado { desde?: string }
 
 export const direccion = (ruta: string): string => `${BASE}${ruta}`;
 export const rutaActual = (): string => location.pathname.slice(BASE.length).replace(/\/$/, "");
+/** Los filtros de la dirección, sin «?», siempre escritos igual para poder compararlos. */
+export const consultaActual = (): string => new URLSearchParams(location.search).toString();
 export const estadoActual = (): Estado => (history.state as Estado | null) ?? {};
 
 const avisar = () => window.dispatchEvent(new Event(CAMBIO));
 
 export function navegar(ruta: string, estado: Estado = {}, sustituir = false): void {
   history[sustituir ? "replaceState" : "pushState"](estado, "", direccion(ruta));
+  avisar();
+}
+
+/** Cambia los filtros de la dirección sin añadir un paso al historial. */
+export function ponerConsulta(consulta: string): void {
+  history.replaceState(history.state, "", `${location.pathname}${consulta && `?${consulta}`}`);
   avisar();
 }
 
@@ -38,4 +46,5 @@ const suscribir = (avisame: () => void) => {
   };
 };
 
+export const useConsulta = (): string => useSyncExternalStore(suscribir, consultaActual);
 export const useRuta = (): string => useSyncExternalStore(suscribir, rutaActual);

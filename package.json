@@ -6,7 +6,7 @@
     "update": "node ingest/main.ts",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "node --test \"ingest/**/*.test.ts\" \"src/**/*.test.ts\"",
+    "test": "node --test \"ingest/**/*.test.ts\" \"src/**/*.test.ts\" \"build/**/*.test.ts\"",
     "download": "node ingest/congreso/download/main.ts",
     "explicaciones:textos": "node ingest/explicaciones/bajar.ts",
     "explicaciones:unir": "node ingest/explicaciones/unir.ts"

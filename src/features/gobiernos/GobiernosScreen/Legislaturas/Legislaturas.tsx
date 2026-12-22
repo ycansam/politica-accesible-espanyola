@@ -24,7 +24,7 @@ export function Legislaturas({ etapas, elegidas, onChange }: Props) {
               <span className="legislaturas__no" style={{ flexGrow: e.rechazadas }} />
               <span className="legislaturas__resto" style={{ flexGrow: e.votadas - e.aprobadas - e.rechazadas }} />
             </span>
-            <span className="legislaturas__cifras">{e.votadas} votadas</span>
+            <span className="legislaturas__cifras">{e.votadas} tramitadas</span>
           </button>
         </li>
       ))}

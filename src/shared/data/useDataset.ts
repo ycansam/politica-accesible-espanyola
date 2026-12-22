@@ -7,13 +7,15 @@ import { getJson } from "./getJson.ts";
 
 export type DatasetState = { status: "loading" } | { status: "error" } | { status: "ready"; data: Dataset };
 
-export function useDatasetLoader(): DatasetState {
+/** Los datos completos pesan: solo se piden cuando `hace falta`, y una vez. */
+export function useDatasetLoader(haceFalta: boolean): DatasetState {
   const [state, setState] = useState<DatasetState>({ status: "loading" });
   useEffect(() => {
+    if (!haceFalta) return;
     Promise.all([getJson<Norma[]>("normas.json"), getJson<Asunto[]>("asuntos.json"), getJson<Meta>("meta.json")])
       .then(([normas, asuntos, meta]) => setState({ status: "ready", data: prepararDataset(normas, ponerCodigos(asuntos), meta) }))
       .catch(() => setState({ status: "error" }));
-  }, []);
+  }, [haceFalta]);
   return state;
 }
 

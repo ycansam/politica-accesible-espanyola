@@ -1,0 +1,4 @@
+/* El panel de filtros apila sus «label»: aquí la casilla va al lado del texto. */
+label.congreso__desglose.congreso__desglose { display: flex; flex-direction: row; align-items: flex-start; gap: var(--s2); padding-block: var(--s1); font-weight: 600; cursor: pointer; }
+.congreso__desglose input { flex: none; width: 1.25rem; height: 1.25rem; min-height: 0; margin: .125rem 0 0; padding: 0; accent-color: var(--brand); }
+.congreso__desglose small { display: block; font-weight: 400; line-height: 1.35; }

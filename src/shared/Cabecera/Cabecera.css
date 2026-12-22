@@ -1,6 +1,6 @@
 .cabecera { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: var(--s2) var(--s5); height: var(--alto-cabecera); margin: 0 calc(-1 * var(--margen)) var(--s4); padding-inline: var(--margen); white-space: nowrap; background: var(--surface); border-bottom: 1px solid var(--line); }
 .cabecera__marca { display: inline-flex; align-items: center; gap: var(--s2); min-height: 2.75rem; font-size: 1.25rem; font-weight: 800; color: var(--brand); text-decoration: none; }
-/* Móvil: las secciones van en el menú lateral. */
+/* Móvil: las secciones van en la barra de abajo (`BarraMovil`). */
 .cabecera__nav, .cabecera__fecha { display: none; }
 @media (min-width: 48rem) {
   .cabecera { margin-bottom: var(--s5); background: var(--bg); }
